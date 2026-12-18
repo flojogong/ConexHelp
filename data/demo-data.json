@@ -1,0 +1,5053 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T09:26:13.034Z",
+  "currentTechnicianId": "TEC-001",
+  "organization": {
+    "id": "ORG-DEMO",
+    "name": "Organización Demo CONEX HELP"
+  },
+  "roles": [
+    {
+      "id": "employee",
+      "name": "Empleado"
+    },
+    {
+      "id": "technician",
+      "name": "Técnico"
+    },
+    {
+      "id": "supportManager",
+      "name": "Responsable de soporte"
+    },
+    {
+      "id": "administrator",
+      "name": "Administrador"
+    }
+  ],
+  "departments": [
+    {
+      "id": "DEP-ADM",
+      "name": "Administración",
+      "active": true
+    },
+    {
+      "id": "DEP-FIN",
+      "name": "Finanzas",
+      "active": true
+    },
+    {
+      "id": "DEP-DIR",
+      "name": "Dirección",
+      "active": true
+    },
+    {
+      "id": "DEP-RH",
+      "name": "Recursos Humanos",
+      "active": true
+    },
+    {
+      "id": "DEP-COM",
+      "name": "Comercial",
+      "active": true
+    },
+    {
+      "id": "DEP-MKT",
+      "name": "Marketing",
+      "active": true
+    },
+    {
+      "id": "DEP-IT",
+      "name": "Informática",
+      "active": true
+    },
+    {
+      "active": true,
+      "name": "Operaciones",
+      "id": "DEP-OPS"
+    },
+    {
+      "active": true,
+      "name": "Atención al Cliente",
+      "id": "DEP-CLI"
+    },
+    {
+      "active": true,
+      "name": "Logística",
+      "id": "DEP-LOG"
+    },
+    {
+      "active": true,
+      "name": "Producción",
+      "id": "DEP-PRO"
+    },
+    {
+      "active": true,
+      "name": "Legal",
+      "id": "DEP-LEG"
+    },
+    {
+      "active": true,
+      "name": "Calidad",
+      "id": "DEP-CAL"
+    },
+    {
+      "active": true,
+      "name": "Compras",
+      "id": "DEP-COMPRAS"
+    },
+    {
+      "active": true,
+      "name": "Investigación y Desarrollo",
+      "id": "DEP-ID"
+    }
+  ],
+  "specialties": [
+    {
+      "id": "hardware",
+      "name": "Hardware"
+    },
+    {
+      "id": "windows",
+      "name": "Windows"
+    },
+    {
+      "id": "software",
+      "name": "Software"
+    },
+    {
+      "id": "networks",
+      "name": "Redes"
+    },
+    {
+      "id": "cmd",
+      "name": "CMD"
+    },
+    {
+      "id": "powershell",
+      "name": "PowerShell"
+    },
+    {
+      "id": "active-directory",
+      "name": "Active Directory"
+    },
+    {
+      "id": "m365",
+      "name": "Microsoft 365"
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Ciberseguridad"
+    }
+  ],
+  "supportLevels": [
+    {
+      "id": "L1",
+      "name": "Nivel 1",
+      "role": "Atención inicial"
+    },
+    {
+      "id": "L2",
+      "name": "Nivel 2",
+      "role": "Especialista"
+    },
+    {
+      "id": "L3",
+      "name": "Nivel 3",
+      "role": "Especialista avanzado"
+    }
+  ],
+  "catalogs": {
+    "channels": [
+      {
+        "id": "email",
+        "name": "Correo",
+        "displayName": "Correo electrónico",
+        "icon": "mail"
+      },
+      {
+        "id": "whatsapp",
+        "name": "WhatsApp",
+        "displayName": "WhatsApp",
+        "icon": "whatsapp"
+      },
+      {
+        "id": "web",
+        "name": "Formulario",
+        "displayName": "Formulario web",
+        "icon": "web"
+      },
+      {
+        "id": "phone",
+        "name": "Teléfono",
+        "displayName": "Teléfono",
+        "icon": "phone"
+      }
+    ],
+    "categories": [
+      {
+        "id": "hardware",
+        "name": "Hardware"
+      },
+      {
+        "id": "windows",
+        "name": "Windows"
+      },
+      {
+        "id": "software",
+        "name": "Software"
+      },
+      {
+        "id": "networks",
+        "name": "Redes"
+      },
+      {
+        "id": "cmd",
+        "name": "CMD"
+      },
+      {
+        "id": "powershell",
+        "name": "PowerShell"
+      },
+      {
+        "id": "active-directory",
+        "name": "Active Directory"
+      },
+      {
+        "id": "m365",
+        "name": "Microsoft 365"
+      },
+      {
+        "id": "cybersecurity",
+        "name": "Ciberseguridad"
+      }
+    ],
+    "priorities": [
+      {
+        "id": "critical",
+        "name": "Crítica"
+      },
+      {
+        "id": "high",
+        "name": "Alta"
+      },
+      {
+        "id": "medium",
+        "name": "Media"
+      },
+      {
+        "id": "low",
+        "name": "Baja"
+      }
+    ],
+    "statuses": [
+      {
+        "id": "new",
+        "name": "Nueva",
+        "shortName": "Nueva",
+        "style": "new"
+      },
+      {
+        "id": "in-progress",
+        "name": "En atención",
+        "shortName": "En atención",
+        "style": "progress"
+      },
+      {
+        "id": "waiting-user",
+        "name": "Pendiente de usuario",
+        "shortName": "Pendiente de usuario",
+        "style": "waiting"
+      },
+      {
+        "id": "resolved",
+        "name": "Resuelta",
+        "shortName": "Resuelta",
+        "style": "resolved"
+      },
+      {
+        "id": "closed",
+        "name": "Cerrada",
+        "shortName": "Cerrada",
+        "style": "closed"
+      }
+    ]
+  },
+  "users": [
+    {
+      "id": "USR-001",
+      "email": "empleado01@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-001$ac0624cc384a1db826cf5fd76c6d1cd478f94856d3902574814c64d3c3fdfff3015f4f000133e40fb805a2ada831b57bf3404aaaceab68958e2f643eacfb4af6",
+      "role": "employee",
+      "workerId": "TRB-001",
+      "fullName": "Empleado Demostración 01",
+      "departmentId": "DEP-ADM",
+      "active": true
+    },
+    {
+      "id": "USR-002",
+      "email": "empleado02@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-002$f1d48200b233708c92d1f563498989b0b0e81a67e7289b7303dd0aa7983bc151622a5af2ee7a6498d27dcdd2dbc3d3068f9a3f81f1f7acddad7e65419994e32b",
+      "role": "employee",
+      "workerId": "TRB-002",
+      "fullName": "Empleado Demostración 02",
+      "departmentId": "DEP-FIN",
+      "active": true
+    },
+    {
+      "id": "USR-003",
+      "email": "empleado03@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-003$96cbde4787107eb6c96e810bc25bf7e48dbec1697fa25f1bc66b8fcd1ce26355375c6debc3c00a05bf7a2fd5a98d4ef755e9dd03732f962e9f55db61b56d5d32",
+      "role": "employee",
+      "workerId": "TRB-003",
+      "fullName": "Empleado Demostración 03",
+      "departmentId": "DEP-DIR",
+      "active": true
+    },
+    {
+      "id": "USR-004",
+      "email": "empleado04@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-004$c2a831782c061d3f8a749277b719fb083436f3f1c1c213d7c634062999b9f4f32984cec59d8a96ae40c72db601992147db3785fe186943b84b66546e21c1bc5b",
+      "role": "employee",
+      "workerId": "TRB-004",
+      "fullName": "Empleado Demostración 04",
+      "departmentId": "DEP-RH",
+      "active": true
+    },
+    {
+      "id": "USR-005",
+      "email": "empleado05@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-005$f34827fb6c59656c2d93aebfe14d260b09c7608b50bac9a1adfb809d5d57cec2afd0c8ef07d94727aca08586cc59bfe31e6eb6b882a361223d8b664f52ab4c72",
+      "role": "employee",
+      "workerId": "TRB-005",
+      "fullName": "Empleado Demostración 05",
+      "departmentId": "DEP-COM",
+      "active": true
+    },
+    {
+      "id": "USR-006",
+      "email": "empleado06@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-006$74fbe5df63b1b93d6e98d57ef92abd57f72c037ebb42397bed94d8456dd3633217f08a448eccac718d1ce197de75678d0c4e20aad97ab89ffd992861b8610140",
+      "role": "employee",
+      "workerId": "TRB-006",
+      "fullName": "Empleado Demostración 06",
+      "departmentId": "DEP-MKT",
+      "active": true
+    },
+    {
+      "id": "USR-007",
+      "email": "empleado07@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-007$ec25cc5d2c9a94740026e107cd7cabc6af350f85650833c90eb8d844f714c5af9a2a7aca7083ff754e97530ba996774caa79a8746acf077c7fcb27f789682dd2",
+      "role": "employee",
+      "workerId": "TRB-007",
+      "fullName": "Empleado Demostración 07",
+      "departmentId": "DEP-IT",
+      "active": true
+    },
+    {
+      "id": "USR-008",
+      "email": "empleado08@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-008$5145f70cdef963cabb2794be605f57048f42ee506170fd109a31e736913918acf9f0e4be63096ff24f959b95701167c21c6598087f15662aee2b299ec7251a1f",
+      "role": "employee",
+      "workerId": "TRB-008",
+      "fullName": "Empleado Demostración 08",
+      "departmentId": "DEP-ADM",
+      "active": true
+    },
+    {
+      "id": "USR-009",
+      "email": "empleado09@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-009$7f8bb9ff96785bc6398329ee65e4e47a8e44e0c383de5e9a6b72290e13be2114fb633f93528bba9c7c198bbc89a58f984eede77e5e423ed3b21d21a8121489be",
+      "role": "employee",
+      "workerId": "TRB-009",
+      "fullName": "Empleado Demostración 09",
+      "departmentId": "DEP-FIN",
+      "active": true
+    },
+    {
+      "id": "USR-010",
+      "email": "empleado10@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-010$b113c0254ef0e01d04cadbc24a0dadcb0a40b1fe20541e8772c8eabec8c8da57683a59ba0cfd292e21ce74a6d329f7b66db967e79a13368077e3db203688dc96",
+      "role": "employee",
+      "workerId": "TRB-010",
+      "fullName": "Empleado Demostración 10",
+      "departmentId": "DEP-DIR",
+      "active": true
+    },
+    {
+      "id": "USR-011",
+      "email": "empleado11@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-011$7055ff4a913a1e0e90a1262fe05d57bad67d2fcf020d5451f1faa507f3cd2676a89ac97846e01737b0c92256b1b756599ba8b0bcd67b2b7667d68c001bd76dd9",
+      "role": "employee",
+      "workerId": "TRB-011",
+      "fullName": "Empleado Demostración 11",
+      "departmentId": "DEP-RH",
+      "active": true
+    },
+    {
+      "id": "USR-012",
+      "email": "empleado12@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-012$1828267b54112dfb6ab644618b2978e3ffe550859a4fba496bf106489b00c1547ed74fc080c6cea1e7f1eabb3d20cc1fe7544c00651a2ccf5210a6b05ad4cdd0",
+      "role": "employee",
+      "workerId": "TRB-012",
+      "fullName": "Empleado Demostración 12",
+      "departmentId": "DEP-COM",
+      "active": true
+    },
+    {
+      "id": "USR-013",
+      "email": "empleado13@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-013$5e0d4403d3fb8a49361a389881054ad07abe1f44ea34522585c927c929b4d45e4970f9448070332aba93b1ddedab0e0a69f4c19de87c0e4d0c1e4e9f8662c1a7",
+      "role": "employee",
+      "workerId": "TRB-013",
+      "fullName": "Empleado Demostración 13",
+      "departmentId": "DEP-MKT",
+      "active": true
+    },
+    {
+      "id": "USR-014",
+      "email": "empleado14@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-014$80b10f74d01f36b5c7aed5a4871d22bd97c1b27c5a1053cf12cbdd132f42baece5ec3c4964fa123780d8fde282b50987f203eec54781080562333ccb29900335",
+      "role": "employee",
+      "workerId": "TRB-014",
+      "fullName": "Empleado Demostración 14",
+      "departmentId": "DEP-IT",
+      "active": true
+    },
+    {
+      "id": "USR-015",
+      "email": "empleado15@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-015$87a3f2ae86cecac21780ed4efb60c34266092240467b19f16f5bdb4ba7758566c7528d0a3a9b53301ecf4fc91fdd1da20134b84569a0910b41d474b23bbf38d2",
+      "role": "employee",
+      "workerId": "TRB-015",
+      "fullName": "Empleado Demostración 15",
+      "departmentId": "DEP-ADM",
+      "active": true
+    },
+    {
+      "id": "USR-016",
+      "email": "empleado16@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-016$9d9a297751dc4c3b3024c7557e26ecf5ad02a701418693d0ffe65e881e7368cd084bb07eb9ba214b74554cc92d6ca248788b6a37c375bff4fca3b7171758a471",
+      "role": "employee",
+      "workerId": "TRB-016",
+      "fullName": "Empleado Demostración 16",
+      "departmentId": "DEP-FIN",
+      "active": true
+    },
+    {
+      "id": "USR-017",
+      "email": "empleado17@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-017$9220a436e6d36bf5d5833fe7ca353812782cea1d274fa6f994073bf7fcf59d7ee5eb67b3420a35ac01d96fe2ebe04f2cdc83b344485ff7423f3512cce0ec1077",
+      "role": "employee",
+      "workerId": "TRB-017",
+      "fullName": "Empleado Demostración 17",
+      "departmentId": "DEP-DIR",
+      "active": true
+    },
+    {
+      "id": "USR-018",
+      "email": "empleado18@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-018$806c80916e6206289334c9f0f4f93e0db578c7e7752c0504d7213dc05885f276930f6dc01be0f13c27f1adba6ad38f34643620cb0b832977a99ff79af98825ff",
+      "role": "employee",
+      "workerId": "TRB-018",
+      "fullName": "Empleado Demostración 18",
+      "departmentId": "DEP-RH",
+      "active": true
+    },
+    {
+      "id": "USR-019",
+      "email": "empleado19@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-019$78b21efea1da08272379d3d253a4f4995ace864b0d828ecd4eb7f9e8fbdc0c4d6f783543dcbc5e6d5db845e199120b104981b6395eeb885fdd792e8064aab294",
+      "role": "employee",
+      "workerId": "TRB-019",
+      "fullName": "Empleado Demostración 19",
+      "departmentId": "DEP-COM",
+      "active": true
+    },
+    {
+      "id": "USR-020",
+      "email": "empleado20@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-020$cfd3dd7b8628fa0e27de8c9d573adc33bd61552f6ebe23721869beeda677c97260eeab500ce3b264aa62517cf60918681de5cc43c30e29f6ed7e21917028ccd7",
+      "role": "employee",
+      "workerId": "TRB-020",
+      "fullName": "Empleado Demostración 20",
+      "departmentId": "DEP-MKT",
+      "active": true
+    },
+    {
+      "id": "USR-021",
+      "email": "empleado21@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-021$4316984f4935c7df21b07953e31933dc832f2cd4491183ae9178cd7f7e5ef2713a335ec0dc48c7d54c809c2fd1e59d5a01b9bbd60146fe03326e4e3c5bf5a401",
+      "role": "employee",
+      "workerId": "TRB-021",
+      "fullName": "Empleado Demostración 21",
+      "departmentId": "DEP-IT",
+      "active": true
+    },
+    {
+      "id": "USR-022",
+      "email": "empleado22@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-022$910920214b72b4f1692d0e065fbfdc8f24ef23dd6b19d624d91997e9bcdb5ff1f12764cd7949f3473ebb29f874b1539b54f3c45d1ccaf7a22f97f32279bdcc5f",
+      "role": "employee",
+      "workerId": "TRB-022",
+      "fullName": "Empleado Demostración 22",
+      "departmentId": "DEP-ADM",
+      "active": true
+    },
+    {
+      "id": "USR-023",
+      "email": "empleado23@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-023$34d4689a4cf62970d927dca3ba561b8600351ba0085ac2395730f438b673a3dedcb2f9ef2561b4273f2ccb9823092899393f87ae5c3796f1aa7fb3ee40adf392",
+      "role": "employee",
+      "workerId": "TRB-023",
+      "fullName": "Empleado Demostración 23",
+      "departmentId": "DEP-FIN",
+      "active": true
+    },
+    {
+      "id": "USR-024",
+      "email": "empleado24@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-024$c27c361f1ed08d9e4edb8ed4e3d7e81fd26ba6a6960051b105e99f3bc28e5f9dfa9231b26947540ca2b20c36b0c160809e2b7b7d6bfb203b29cfb3fcce5c6e1f",
+      "role": "employee",
+      "workerId": "TRB-024",
+      "fullName": "Empleado Demostración 24",
+      "departmentId": "DEP-DIR",
+      "active": true
+    },
+    {
+      "id": "USR-025",
+      "email": "empleado25@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-025$0ab81b499d2129905cf2e7c496586f07bca163abf2d9fd72e96b1df31affcf7952d0e490930897c83ff9521d3ef2088a708d23cd2a686b85a8c700da4187eed9",
+      "role": "employee",
+      "workerId": "TRB-025",
+      "fullName": "Empleado Demostración 25",
+      "departmentId": "DEP-RH",
+      "active": true
+    },
+    {
+      "id": "USR-026",
+      "email": "empleado26@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-026$caf003258957e0d2662eb93aeac24dc388e474a58a15e8dde48a57bf43cbf86821bf578d075b5e47e0705ff600be059d02e45a2a06cc633fd7ecca133beb5285",
+      "role": "employee",
+      "workerId": "TRB-026",
+      "fullName": "Empleado Demostración 26",
+      "departmentId": "DEP-COM",
+      "active": true
+    },
+    {
+      "id": "USR-027",
+      "email": "empleado27@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-027$c130679ef5978f1c621a8159b5dddc8504c4e012dea3d033a78e9213dc92bbe889b0aa1f32b3e0c16161e2c9f439be3341ef6f8e2f61532a9928b9d4e9c12e6f",
+      "role": "employee",
+      "workerId": "TRB-027",
+      "fullName": "Empleado Demostración 27",
+      "departmentId": "DEP-MKT",
+      "active": true
+    },
+    {
+      "id": "USR-028",
+      "email": "empleado28@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-028$326dad365e5dc81f70976bedae7387de25cfc7971c2e71bb1085024011a02382109c0753f01385d0c1a0a8b9cf0e599582be9beea70611998486bfee67f5db58",
+      "role": "employee",
+      "workerId": "TRB-028",
+      "fullName": "Empleado Demostración 28",
+      "departmentId": "DEP-IT",
+      "active": true
+    },
+    {
+      "id": "USR-029",
+      "email": "empleado29@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-029$bd6a699435bb4bb57c75561a685af4d7a0caeac7995151fc83768d4d7551df166cdab64347c00aa94f08bbb7dd69a3660fa7b55410e5f6ede51decd9a5bfb77e",
+      "role": "employee",
+      "workerId": "TRB-029",
+      "fullName": "Empleado Demostración 29",
+      "departmentId": "DEP-ADM",
+      "active": true
+    },
+    {
+      "id": "USR-030",
+      "email": "empleado30@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-030$b4c983824e6e0df7a75fce0b1b43952ec481950930de0c18d2cc016b10faf017a14e4bc148542e2231504d9d228295460f6887ebb441dd238664d14c2b42dfe4",
+      "role": "employee",
+      "workerId": "TRB-030",
+      "fullName": "Empleado Demostración 30",
+      "departmentId": "DEP-FIN",
+      "active": true
+    },
+    {
+      "id": "USR-TECH-01",
+      "email": "tecnico01@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-tech-01$77a0ba9ad06fba51aac0158530ccf59002a97a464b63a87175dfa8d8625270503c4e870c0650e556a9c131c579659ae21cb281a725b65360c2db9b5764a386ce",
+      "role": "technician",
+      "workerId": "TRB-TECH-01",
+      "fullName": "Técnico Demo 01",
+      "departmentId": "DEP-IT",
+      "active": true
+    },
+    {
+      "id": "USR-TECH-02",
+      "email": "tecnico02@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-tech-02$b4de5d921dffb66f365a295dd724b1534235a54fe522a633638ffb71fb2ade6e0c6845c201af7a12fa4fbb08c6b2d3211e6006859410692c22d754da9f46f6c7",
+      "role": "technician",
+      "workerId": "TRB-TECH-02",
+      "fullName": "Técnico Demo 02",
+      "departmentId": "DEP-IT",
+      "active": true
+    },
+    {
+      "id": "USR-TECH-03",
+      "email": "tecnico03@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-tech-03$1e07b389da2c814e221739ff66620e1226a37eb8ac28860a9a4fa024844dcda8d02d90b0f4e73d9ecfb005cce7f65e41d15bef694025ec31b4c529513dcceeeb",
+      "role": "technician",
+      "workerId": "TRB-TECH-03",
+      "fullName": "Técnico Demo 03",
+      "departmentId": "DEP-IT",
+      "active": true
+    },
+    {
+      "id": "USR-TECH-04",
+      "email": "tecnico04@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-tech-04$bf6b6089e2e42bd612c0c8bb7cd59b6809fd0f14fa7236275d29849208cee614654bddc4e9f9e8c8403915db238368903c094b8f6ac9751bc7f7252f18435b07",
+      "role": "technician",
+      "workerId": "TRB-TECH-04",
+      "fullName": "Técnico Demo 04",
+      "departmentId": "DEP-IT",
+      "active": true
+    },
+    {
+      "id": "USR-TECH-05",
+      "email": "tecnico05@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-tech-05$8ded9fbd9ad1000ac3e2f24025b4bcb4bb2083e00ab9be10c13807fe9a4534166bc0c09fb34df452a2b9447288370c4e83493556c5f3fa22ce86ed7b2cc3c3aa",
+      "role": "technician",
+      "workerId": "TRB-TECH-05",
+      "fullName": "Técnico Demo 05",
+      "departmentId": "DEP-IT",
+      "active": true
+    },
+    {
+      "id": "USR-TECH-06",
+      "email": "tecnico06@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-tech-06$6382f21a9f3feaca2fdb4f37d70ff29ac635bfbb5a2461b73a94a33d80fb28bb6a6ce6bb5b4f41641d340b9dfb84ee9172daf38aaf812f0ce561d2146dc563b1",
+      "role": "technician",
+      "workerId": "TRB-TECH-06",
+      "fullName": "Técnico Demo 06",
+      "departmentId": "DEP-IT",
+      "active": true
+    },
+    {
+      "id": "USR-MGR-01",
+      "email": "responsable@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-mgr-01$d873c41e40b0ca3cacb0e7bf5820c67d96b33e622c1c1daf41644db537df33fac7ce38cdaec73adda2070e91f1dad209c337acc1d7f13bfec803f67f23e89f7d",
+      "role": "supportManager",
+      "workerId": "TRB-MGR-01",
+      "fullName": "Responsable Demo",
+      "departmentId": "DEP-IT",
+      "active": true
+    },
+    {
+      "id": "USR-ADM-01",
+      "email": "admin@conexhelp.test",
+      "passwordHash": "scrypt$conex-demo-usr-adm-01$10af661183ed9d06c79a746a96f355d57ea7cb066e704062b125afa7c3d9ca164dac20ec4995888d8f2f6a38240670963a561ba26b90cb708537165f38eaef27",
+      "role": "administrator",
+      "workerId": "TRB-ADM-01",
+      "fullName": "Administrador Demo",
+      "departmentId": "DEP-IT",
+      "active": true
+    }
+  ],
+  "workers": [
+    {
+      "id": "TRB-001",
+      "userId": "USR-001",
+      "givenName": "Empleado",
+      "surname": "Demostración 01",
+      "fullName": "Empleado Demostración 01",
+      "email": "empleado01@conexhelp.test",
+      "departmentId": "DEP-ADM",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-002",
+      "userId": "USR-002",
+      "givenName": "Empleado",
+      "surname": "Demostración 02",
+      "fullName": "Empleado Demostración 02",
+      "email": "empleado02@conexhelp.test",
+      "departmentId": "DEP-FIN",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-003",
+      "userId": "USR-003",
+      "givenName": "Empleado",
+      "surname": "Demostración 03",
+      "fullName": "Empleado Demostración 03",
+      "email": "empleado03@conexhelp.test",
+      "departmentId": "DEP-DIR",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-004",
+      "userId": "USR-004",
+      "givenName": "Empleado",
+      "surname": "Demostración 04",
+      "fullName": "Empleado Demostración 04",
+      "email": "empleado04@conexhelp.test",
+      "departmentId": "DEP-RH",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-005",
+      "userId": "USR-005",
+      "givenName": "Empleado",
+      "surname": "Demostración 05",
+      "fullName": "Empleado Demostración 05",
+      "email": "empleado05@conexhelp.test",
+      "departmentId": "DEP-COM",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-006",
+      "userId": "USR-006",
+      "givenName": "Empleado",
+      "surname": "Demostración 06",
+      "fullName": "Empleado Demostración 06",
+      "email": "empleado06@conexhelp.test",
+      "departmentId": "DEP-MKT",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-007",
+      "userId": "USR-007",
+      "givenName": "Empleado",
+      "surname": "Demostración 07",
+      "fullName": "Empleado Demostración 07",
+      "email": "empleado07@conexhelp.test",
+      "departmentId": "DEP-IT",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-008",
+      "userId": "USR-008",
+      "givenName": "Empleado",
+      "surname": "Demostración 08",
+      "fullName": "Empleado Demostración 08",
+      "email": "empleado08@conexhelp.test",
+      "departmentId": "DEP-ADM",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-009",
+      "userId": "USR-009",
+      "givenName": "Empleado",
+      "surname": "Demostración 09",
+      "fullName": "Empleado Demostración 09",
+      "email": "empleado09@conexhelp.test",
+      "departmentId": "DEP-FIN",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-010",
+      "userId": "USR-010",
+      "givenName": "Empleado",
+      "surname": "Demostración 10",
+      "fullName": "Empleado Demostración 10",
+      "email": "empleado10@conexhelp.test",
+      "departmentId": "DEP-DIR",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-011",
+      "userId": "USR-011",
+      "givenName": "Empleado",
+      "surname": "Demostración 11",
+      "fullName": "Empleado Demostración 11",
+      "email": "empleado11@conexhelp.test",
+      "departmentId": "DEP-RH",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-012",
+      "userId": "USR-012",
+      "givenName": "Empleado",
+      "surname": "Demostración 12",
+      "fullName": "Empleado Demostración 12",
+      "email": "empleado12@conexhelp.test",
+      "departmentId": "DEP-COM",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-013",
+      "userId": "USR-013",
+      "givenName": "Empleado",
+      "surname": "Demostración 13",
+      "fullName": "Empleado Demostración 13",
+      "email": "empleado13@conexhelp.test",
+      "departmentId": "DEP-MKT",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-014",
+      "userId": "USR-014",
+      "givenName": "Empleado",
+      "surname": "Demostración 14",
+      "fullName": "Empleado Demostración 14",
+      "email": "empleado14@conexhelp.test",
+      "departmentId": "DEP-IT",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-015",
+      "userId": "USR-015",
+      "givenName": "Empleado",
+      "surname": "Demostración 15",
+      "fullName": "Empleado Demostración 15",
+      "email": "empleado15@conexhelp.test",
+      "departmentId": "DEP-ADM",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-016",
+      "userId": "USR-016",
+      "givenName": "Empleado",
+      "surname": "Demostración 16",
+      "fullName": "Empleado Demostración 16",
+      "email": "empleado16@conexhelp.test",
+      "departmentId": "DEP-FIN",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-017",
+      "userId": "USR-017",
+      "givenName": "Empleado",
+      "surname": "Demostración 17",
+      "fullName": "Empleado Demostración 17",
+      "email": "empleado17@conexhelp.test",
+      "departmentId": "DEP-DIR",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-018",
+      "userId": "USR-018",
+      "givenName": "Empleado",
+      "surname": "Demostración 18",
+      "fullName": "Empleado Demostración 18",
+      "email": "empleado18@conexhelp.test",
+      "departmentId": "DEP-RH",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-019",
+      "userId": "USR-019",
+      "givenName": "Empleado",
+      "surname": "Demostración 19",
+      "fullName": "Empleado Demostración 19",
+      "email": "empleado19@conexhelp.test",
+      "departmentId": "DEP-COM",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-020",
+      "userId": "USR-020",
+      "givenName": "Empleado",
+      "surname": "Demostración 20",
+      "fullName": "Empleado Demostración 20",
+      "email": "empleado20@conexhelp.test",
+      "departmentId": "DEP-MKT",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-021",
+      "userId": "USR-021",
+      "givenName": "Empleado",
+      "surname": "Demostración 21",
+      "fullName": "Empleado Demostración 21",
+      "email": "empleado21@conexhelp.test",
+      "departmentId": "DEP-IT",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-022",
+      "userId": "USR-022",
+      "givenName": "Empleado",
+      "surname": "Demostración 22",
+      "fullName": "Empleado Demostración 22",
+      "email": "empleado22@conexhelp.test",
+      "departmentId": "DEP-ADM",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-023",
+      "userId": "USR-023",
+      "givenName": "Empleado",
+      "surname": "Demostración 23",
+      "fullName": "Empleado Demostración 23",
+      "email": "empleado23@conexhelp.test",
+      "departmentId": "DEP-FIN",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-024",
+      "userId": "USR-024",
+      "givenName": "Empleado",
+      "surname": "Demostración 24",
+      "fullName": "Empleado Demostración 24",
+      "email": "empleado24@conexhelp.test",
+      "departmentId": "DEP-DIR",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-025",
+      "userId": "USR-025",
+      "givenName": "Empleado",
+      "surname": "Demostración 25",
+      "fullName": "Empleado Demostración 25",
+      "email": "empleado25@conexhelp.test",
+      "departmentId": "DEP-RH",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-026",
+      "userId": "USR-026",
+      "givenName": "Empleado",
+      "surname": "Demostración 26",
+      "fullName": "Empleado Demostración 26",
+      "email": "empleado26@conexhelp.test",
+      "departmentId": "DEP-COM",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-027",
+      "userId": "USR-027",
+      "givenName": "Empleado",
+      "surname": "Demostración 27",
+      "fullName": "Empleado Demostración 27",
+      "email": "empleado27@conexhelp.test",
+      "departmentId": "DEP-MKT",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-028",
+      "userId": "USR-028",
+      "givenName": "Empleado",
+      "surname": "Demostración 28",
+      "fullName": "Empleado Demostración 28",
+      "email": "empleado28@conexhelp.test",
+      "departmentId": "DEP-IT",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-029",
+      "userId": "USR-029",
+      "givenName": "Empleado",
+      "surname": "Demostración 29",
+      "fullName": "Empleado Demostración 29",
+      "email": "empleado29@conexhelp.test",
+      "departmentId": "DEP-ADM",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-030",
+      "userId": "USR-030",
+      "givenName": "Empleado",
+      "surname": "Demostración 30",
+      "fullName": "Empleado Demostración 30",
+      "email": "empleado30@conexhelp.test",
+      "departmentId": "DEP-FIN",
+      "role": "Empleado",
+      "jobTitle": "Usuario interno",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    },
+    {
+      "id": "TRB-TECH-01",
+      "userId": "USR-TECH-01",
+      "givenName": "Técnico",
+      "surname": "Demo 01",
+      "fullName": "Técnico Demo 01",
+      "email": "tecnico01@conexhelp.test",
+      "departmentId": "DEP-IT",
+      "role": "Técnico",
+      "jobTitle": "Técnico de soporte",
+      "supportLevelId": "L1",
+      "specialtyIds": [
+        "hardware",
+        "windows"
+      ],
+      "certifications": [
+        "CERT-DEMO-01"
+      ],
+      "schedule": "L-V 08:00-16:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 8
+    },
+    {
+      "id": "TRB-TECH-02",
+      "userId": "USR-TECH-02",
+      "givenName": "Técnico",
+      "surname": "Demo 02",
+      "fullName": "Técnico Demo 02",
+      "email": "tecnico02@conexhelp.test",
+      "departmentId": "DEP-IT",
+      "role": "Técnico",
+      "jobTitle": "Técnico de soporte",
+      "supportLevelId": "L1",
+      "specialtyIds": [
+        "networks",
+        "hardware"
+      ],
+      "certifications": [
+        "CERT-DEMO-02"
+      ],
+      "schedule": "L-V 08:00-16:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 8
+    },
+    {
+      "id": "TRB-TECH-03",
+      "userId": "USR-TECH-03",
+      "givenName": "Técnico",
+      "surname": "Demo 03",
+      "fullName": "Técnico Demo 03",
+      "email": "tecnico03@conexhelp.test",
+      "departmentId": "DEP-IT",
+      "role": "Técnico",
+      "jobTitle": "Técnico de soporte",
+      "supportLevelId": "L2",
+      "specialtyIds": [
+        "m365",
+        "active-directory"
+      ],
+      "certifications": [
+        "CERT-DEMO-03"
+      ],
+      "schedule": "L-V 08:00-16:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 8
+    },
+    {
+      "id": "TRB-TECH-04",
+      "userId": "USR-TECH-04",
+      "givenName": "Técnico",
+      "surname": "Demo 04",
+      "fullName": "Técnico Demo 04",
+      "email": "tecnico04@conexhelp.test",
+      "departmentId": "DEP-IT",
+      "role": "Técnico",
+      "jobTitle": "Técnico de soporte",
+      "supportLevelId": "L2",
+      "specialtyIds": [
+        "software",
+        "windows"
+      ],
+      "certifications": [
+        "CERT-DEMO-04"
+      ],
+      "schedule": "L-V 08:00-16:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 8
+    },
+    {
+      "id": "TRB-TECH-05",
+      "userId": "USR-TECH-05",
+      "givenName": "Técnico",
+      "surname": "Demo 05",
+      "fullName": "Técnico Demo 05",
+      "email": "tecnico05@conexhelp.test",
+      "departmentId": "DEP-IT",
+      "role": "Técnico",
+      "jobTitle": "Técnico de soporte",
+      "supportLevelId": "L3",
+      "specialtyIds": [
+        "cybersecurity",
+        "networks"
+      ],
+      "certifications": [
+        "CERT-DEMO-05"
+      ],
+      "schedule": "L-V 08:00-16:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 8
+    },
+    {
+      "id": "TRB-TECH-06",
+      "userId": "USR-TECH-06",
+      "givenName": "Técnico",
+      "surname": "Demo 06",
+      "fullName": "Técnico Demo 06",
+      "email": "tecnico06@conexhelp.test",
+      "departmentId": "DEP-IT",
+      "role": "Técnico",
+      "jobTitle": "Técnico de soporte",
+      "supportLevelId": "L3",
+      "specialtyIds": [
+        "active-directory",
+        "m365"
+      ],
+      "certifications": [
+        "CERT-DEMO-06"
+      ],
+      "schedule": "L-V 08:00-16:00",
+      "availability": "busy",
+      "status": "active",
+      "maxConcurrentTickets": 8
+    },
+    {
+      "id": "TRB-MGR-01",
+      "userId": "USR-MGR-01",
+      "givenName": "Responsable",
+      "surname": "Demo",
+      "fullName": "Responsable Demo",
+      "email": "responsable@conexhelp.test",
+      "departmentId": "DEP-IT",
+      "role": "Responsable de soporte",
+      "jobTitle": "Responsable de soporte",
+      "supportLevelId": "L3",
+      "specialtyIds": [
+        "hardware",
+        "networks",
+        "cybersecurity"
+      ],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 20
+    },
+    {
+      "id": "TRB-ADM-01",
+      "userId": "USR-ADM-01",
+      "givenName": "Administrador",
+      "surname": "Demo",
+      "fullName": "Administrador Demo",
+      "email": "admin@conexhelp.test",
+      "departmentId": "DEP-IT",
+      "role": "Administrador",
+      "jobTitle": "Administrador",
+      "supportLevelId": null,
+      "specialtyIds": [],
+      "certifications": [],
+      "schedule": "L-V 09:00-17:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 0
+    }
+  ],
+  "technicians": [
+    {
+      "id": "TEC-001",
+      "workerId": "TRB-TECH-01",
+      "userId": "USR-TECH-01",
+      "fullName": "Técnico Demo 01",
+      "name": "Técnico Demo 01",
+      "email": "tecnico01@conexhelp.test",
+      "team": "Hardware · Windows",
+      "departmentId": "DEP-IT",
+      "supportLevelId": "L1",
+      "specialtyIds": [
+        "hardware",
+        "windows"
+      ],
+      "specialties": [
+        "Hardware",
+        "Windows"
+      ],
+      "certifications": [
+        "CERT-DEMO-01"
+      ],
+      "schedule": "L-V 08:00-16:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 8
+    },
+    {
+      "id": "TEC-002",
+      "workerId": "TRB-TECH-02",
+      "userId": "USR-TECH-02",
+      "fullName": "Técnico Demo 02",
+      "name": "Técnico Demo 02",
+      "email": "tecnico02@conexhelp.test",
+      "team": "Redes · Hardware",
+      "departmentId": "DEP-IT",
+      "supportLevelId": "L1",
+      "specialtyIds": [
+        "networks",
+        "hardware"
+      ],
+      "specialties": [
+        "Redes",
+        "Hardware"
+      ],
+      "certifications": [
+        "CERT-DEMO-02"
+      ],
+      "schedule": "L-V 08:00-16:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 8
+    },
+    {
+      "id": "TEC-003",
+      "workerId": "TRB-TECH-03",
+      "userId": "USR-TECH-03",
+      "fullName": "Técnico Demo 03",
+      "name": "Técnico Demo 03",
+      "email": "tecnico03@conexhelp.test",
+      "team": "Microsoft 365 · Active Directory",
+      "departmentId": "DEP-IT",
+      "supportLevelId": "L2",
+      "specialtyIds": [
+        "m365",
+        "active-directory"
+      ],
+      "specialties": [
+        "Microsoft 365",
+        "Active Directory"
+      ],
+      "certifications": [
+        "CERT-DEMO-03"
+      ],
+      "schedule": "L-V 08:00-16:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 8
+    },
+    {
+      "id": "TEC-004",
+      "workerId": "TRB-TECH-04",
+      "userId": "USR-TECH-04",
+      "fullName": "Técnico Demo 04",
+      "name": "Técnico Demo 04",
+      "email": "tecnico04@conexhelp.test",
+      "team": "Software · Windows",
+      "departmentId": "DEP-IT",
+      "supportLevelId": "L2",
+      "specialtyIds": [
+        "software",
+        "windows"
+      ],
+      "specialties": [
+        "Software",
+        "Windows"
+      ],
+      "certifications": [
+        "CERT-DEMO-04"
+      ],
+      "schedule": "L-V 08:00-16:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 8
+    },
+    {
+      "id": "TEC-005",
+      "workerId": "TRB-TECH-05",
+      "userId": "USR-TECH-05",
+      "fullName": "Técnico Demo 05",
+      "name": "Técnico Demo 05",
+      "email": "tecnico05@conexhelp.test",
+      "team": "Ciberseguridad · Redes",
+      "departmentId": "DEP-IT",
+      "supportLevelId": "L3",
+      "specialtyIds": [
+        "cybersecurity",
+        "networks"
+      ],
+      "specialties": [
+        "Ciberseguridad",
+        "Redes"
+      ],
+      "certifications": [
+        "CERT-DEMO-05"
+      ],
+      "schedule": "L-V 08:00-16:00",
+      "availability": "available",
+      "status": "active",
+      "maxConcurrentTickets": 8
+    },
+    {
+      "id": "TEC-006",
+      "workerId": "TRB-TECH-06",
+      "userId": "USR-TECH-06",
+      "fullName": "Técnico Demo 06",
+      "name": "Técnico Demo 06",
+      "email": "tecnico06@conexhelp.test",
+      "team": "Active Directory · Microsoft 365",
+      "departmentId": "DEP-IT",
+      "supportLevelId": "L3",
+      "specialtyIds": [
+        "active-directory",
+        "m365"
+      ],
+      "specialties": [
+        "Active Directory",
+        "Microsoft 365"
+      ],
+      "certifications": [
+        "CERT-DEMO-06"
+      ],
+      "schedule": "L-V 08:00-16:00",
+      "availability": "busy",
+      "status": "active",
+      "maxConcurrentTickets": 8
+    }
+  ],
+  "incidents": [
+    {
+      "id": "INC-1001",
+      "requesterId": "USR-001",
+      "requesterName": "Empleado Demostración 01",
+      "requesterDepartmentId": "DEP-ADM",
+      "departmentId": "DEP-ADM",
+      "createdAt": "2026-12-15T09:26:13.032Z",
+      "updatedAt": "2026-12-15T09:26:13.032Z",
+      "channelId": "email",
+      "categoryId": "hardware",
+      "category": "Hardware",
+      "description": "El equipo no inicia",
+      "subject": "El equipo no inicia",
+      "priorityId": "high",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-001",
+      "statusId": "new",
+      "assetId": "ACT-001",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1001-01",
+          "createdAt": "2026-12-15T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-001",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Correo."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 8
+    },
+    {
+      "id": "INC-1002",
+      "requesterId": "USR-002",
+      "requesterName": "Empleado Demostración 02",
+      "requesterDepartmentId": "DEP-FIN",
+      "departmentId": "DEP-FIN",
+      "createdAt": "2026-12-14T09:26:13.032Z",
+      "updatedAt": "2026-12-14T09:26:13.032Z",
+      "channelId": "whatsapp",
+      "categoryId": "windows",
+      "category": "Windows",
+      "description": "No hay conexión a la red",
+      "subject": "No hay conexión a la red",
+      "priorityId": "medium",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-002",
+      "statusId": "in-progress",
+      "assetId": "ACT-002",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1002-01",
+          "createdAt": "2026-12-14T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-002",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por WhatsApp."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 24
+    },
+    {
+      "id": "INC-1003",
+      "requesterId": "USR-003",
+      "requesterName": "Empleado Demostración 03",
+      "requesterDepartmentId": "DEP-DIR",
+      "departmentId": "DEP-DIR",
+      "createdAt": "2026-12-13T09:26:13.032Z",
+      "updatedAt": "2026-12-13T09:26:13.032Z",
+      "channelId": "web",
+      "categoryId": "software",
+      "category": "Software",
+      "description": "Problema de acceso a Microsoft 365",
+      "subject": "Problema de acceso a Microsoft 365",
+      "priorityId": "low",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": "TEC-003",
+      "statusId": "waiting-user",
+      "assetId": "ACT-003",
+      "escalationLevel": "L2",
+      "observations": [
+        {
+          "id": "OBS-1003-01",
+          "createdAt": "2026-12-13T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-003",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Formulario."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 72
+    },
+    {
+      "id": "INC-1004",
+      "requesterId": "USR-004",
+      "requesterName": "Empleado Demostración 04",
+      "requesterDepartmentId": "DEP-RH",
+      "departmentId": "DEP-RH",
+      "createdAt": "2026-12-12T09:26:13.032Z",
+      "updatedAt": "2026-12-12T09:26:13.032Z",
+      "channelId": "phone",
+      "categoryId": "networks",
+      "category": "Redes",
+      "description": "Aplicación se cierra al iniciar",
+      "subject": "Aplicación se cierra al iniciar",
+      "priorityId": "critical",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": "TEC-004",
+      "statusId": "resolved",
+      "assetId": "ACT-004",
+      "escalationLevel": "L2",
+      "observations": [
+        {
+          "id": "OBS-1004-01",
+          "createdAt": "2026-12-12T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-004",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Teléfono."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-12-12T09:26:13.032Z",
+        "recordedById": "USR-TECH-04"
+      },
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 4
+    },
+    {
+      "id": "INC-1005",
+      "requesterId": "USR-005",
+      "requesterName": "Empleado Demostración 05",
+      "requesterDepartmentId": "DEP-COM",
+      "departmentId": "DEP-COM",
+      "createdAt": "2026-12-11T09:26:13.032Z",
+      "updatedAt": "2026-12-11T09:26:13.032Z",
+      "channelId": "email",
+      "categoryId": "cmd",
+      "category": "CMD",
+      "description": "Solicitud de restablecimiento de contraseña",
+      "subject": "Solicitud de restablecimiento de contraseña",
+      "priorityId": "high",
+      "supportLevelId": "L3",
+      "assignedTechnicianId": "TEC-005",
+      "statusId": "closed",
+      "assetId": "ACT-005",
+      "escalationLevel": "L3",
+      "observations": [
+        {
+          "id": "OBS-1005-01",
+          "createdAt": "2026-12-11T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-005",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Correo."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-12-11T09:26:13.032Z",
+        "recordedById": "USR-TECH-05"
+      },
+      "userConfirmation": {
+        "confirmed": true,
+        "text": "Confirmación ficticia.",
+        "confirmedAt": "2026-12-11T09:26:13.032Z",
+        "confirmedById": "USR-005"
+      },
+      "closedAt": "2026-12-11T09:26:13.032Z",
+      "slaTargetHours": 8
+    },
+    {
+      "id": "INC-1006",
+      "requesterId": "USR-006",
+      "requesterName": "Empleado Demostración 06",
+      "requesterDepartmentId": "DEP-MKT",
+      "departmentId": "DEP-MKT",
+      "createdAt": "2026-12-10T09:26:13.032Z",
+      "updatedAt": "2026-12-10T09:26:13.032Z",
+      "channelId": "whatsapp",
+      "categoryId": "powershell",
+      "category": "PowerShell",
+      "description": "Impresora sin conexión",
+      "subject": "Impresora sin conexión",
+      "priorityId": "medium",
+      "supportLevelId": "L3",
+      "assignedTechnicianId": "TEC-006",
+      "statusId": "new",
+      "assetId": "ACT-006",
+      "escalationLevel": "L3",
+      "observations": [
+        {
+          "id": "OBS-1006-01",
+          "createdAt": "2026-12-10T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-006",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por WhatsApp."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 24
+    },
+    {
+      "id": "INC-1007",
+      "requesterId": "USR-007",
+      "requesterName": "Empleado Demostración 07",
+      "requesterDepartmentId": "DEP-IT",
+      "departmentId": "DEP-IT",
+      "createdAt": "2026-12-09T09:26:13.032Z",
+      "updatedAt": "2026-12-09T09:26:13.032Z",
+      "channelId": "web",
+      "categoryId": "active-directory",
+      "category": "Active Directory",
+      "description": "Actualización pendiente de Windows",
+      "subject": "Actualización pendiente de Windows",
+      "priorityId": "low",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-001",
+      "statusId": "in-progress",
+      "assetId": "ACT-007",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1007-01",
+          "createdAt": "2026-12-09T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-007",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Formulario."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 72
+    },
+    {
+      "id": "INC-1008",
+      "requesterId": "USR-008",
+      "requesterName": "Empleado Demostración 08",
+      "requesterDepartmentId": "DEP-ADM",
+      "departmentId": "DEP-ADM",
+      "createdAt": "2026-12-08T09:26:13.032Z",
+      "updatedAt": "2026-12-08T09:26:13.032Z",
+      "channelId": "phone",
+      "categoryId": "m365",
+      "category": "Microsoft 365",
+      "description": "Sospecha de correo malicioso",
+      "subject": "Sospecha de correo malicioso",
+      "priorityId": "critical",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-002",
+      "statusId": "waiting-user",
+      "assetId": "ACT-008",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1008-01",
+          "createdAt": "2026-12-08T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-008",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Teléfono."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 4
+    },
+    {
+      "id": "INC-1009",
+      "requesterId": "USR-009",
+      "requesterName": "Empleado Demostración 09",
+      "requesterDepartmentId": "DEP-FIN",
+      "departmentId": "DEP-FIN",
+      "createdAt": "2026-12-07T09:26:13.032Z",
+      "updatedAt": "2026-12-07T09:26:13.032Z",
+      "channelId": "email",
+      "categoryId": "cybersecurity",
+      "category": "Ciberseguridad",
+      "description": "Permisos de carpeta compartida",
+      "subject": "Permisos de carpeta compartida",
+      "priorityId": "high",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": null,
+      "statusId": "resolved",
+      "assetId": "ACT-009",
+      "escalationLevel": "L2",
+      "observations": [
+        {
+          "id": "OBS-1009-01",
+          "createdAt": "2026-12-07T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-009",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Correo."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-12-07T09:26:13.032Z",
+        "recordedById": "USR-TECH-03"
+      },
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 8
+    },
+    {
+      "id": "INC-1010",
+      "requesterId": "USR-010",
+      "requesterName": "Empleado Demostración 10",
+      "requesterDepartmentId": "DEP-DIR",
+      "departmentId": "DEP-DIR",
+      "createdAt": "2026-12-06T09:26:13.032Z",
+      "updatedAt": "2026-12-06T09:26:13.032Z",
+      "channelId": "whatsapp",
+      "categoryId": "hardware",
+      "category": "Hardware",
+      "description": "VPN no conecta",
+      "subject": "VPN no conecta",
+      "priorityId": "medium",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": "TEC-004",
+      "statusId": "closed",
+      "assetId": "ACT-010",
+      "escalationLevel": "L2",
+      "observations": [
+        {
+          "id": "OBS-1010-01",
+          "createdAt": "2026-12-06T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-010",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por WhatsApp."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-12-06T09:26:13.032Z",
+        "recordedById": "USR-TECH-04"
+      },
+      "userConfirmation": {
+        "confirmed": true,
+        "text": "Confirmación ficticia.",
+        "confirmedAt": "2026-12-06T09:26:13.032Z",
+        "confirmedById": "USR-010"
+      },
+      "closedAt": "2026-12-06T09:26:13.032Z",
+      "slaTargetHours": 24
+    },
+    {
+      "id": "INC-1011",
+      "requesterId": "USR-011",
+      "requesterName": "Empleado Demostración 11",
+      "requesterDepartmentId": "DEP-RH",
+      "departmentId": "DEP-RH",
+      "createdAt": "2026-12-05T09:26:13.032Z",
+      "updatedAt": "2026-12-05T09:26:13.032Z",
+      "channelId": "web",
+      "categoryId": "windows",
+      "category": "Windows",
+      "description": "El equipo no inicia",
+      "subject": "El equipo no inicia",
+      "priorityId": "low",
+      "supportLevelId": "L3",
+      "assignedTechnicianId": "TEC-005",
+      "statusId": "new",
+      "assetId": "ACT-011",
+      "escalationLevel": "L3",
+      "observations": [
+        {
+          "id": "OBS-1011-01",
+          "createdAt": "2026-12-05T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-011",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Formulario."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 72
+    },
+    {
+      "id": "INC-1012",
+      "requesterId": "USR-012",
+      "requesterName": "Empleado Demostración 12",
+      "requesterDepartmentId": "DEP-COM",
+      "departmentId": "DEP-COM",
+      "createdAt": "2026-12-04T09:26:13.032Z",
+      "updatedAt": "2026-12-04T09:26:13.032Z",
+      "channelId": "phone",
+      "categoryId": "software",
+      "category": "Software",
+      "description": "No hay conexión a la red",
+      "subject": "No hay conexión a la red",
+      "priorityId": "critical",
+      "supportLevelId": "L3",
+      "assignedTechnicianId": "TEC-006",
+      "statusId": "in-progress",
+      "assetId": "ACT-012",
+      "escalationLevel": "L3",
+      "observations": [
+        {
+          "id": "OBS-1012-01",
+          "createdAt": "2026-12-04T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-012",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Teléfono."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 4
+    },
+    {
+      "id": "INC-1013",
+      "requesterId": "USR-013",
+      "requesterName": "Empleado Demostración 13",
+      "requesterDepartmentId": "DEP-MKT",
+      "departmentId": "DEP-MKT",
+      "createdAt": "2026-12-03T09:26:13.032Z",
+      "updatedAt": "2026-12-03T09:26:13.032Z",
+      "channelId": "email",
+      "categoryId": "networks",
+      "category": "Redes",
+      "description": "Problema de acceso a Microsoft 365",
+      "subject": "Problema de acceso a Microsoft 365",
+      "priorityId": "high",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-001",
+      "statusId": "waiting-user",
+      "assetId": "ACT-013",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1013-01",
+          "createdAt": "2026-12-03T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-013",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Correo."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 8
+    },
+    {
+      "id": "INC-1014",
+      "requesterId": "USR-014",
+      "requesterName": "Empleado Demostración 14",
+      "requesterDepartmentId": "DEP-IT",
+      "departmentId": "DEP-IT",
+      "createdAt": "2026-12-02T09:26:13.032Z",
+      "updatedAt": "2026-12-02T09:26:13.032Z",
+      "channelId": "whatsapp",
+      "categoryId": "cmd",
+      "category": "CMD",
+      "description": "Aplicación se cierra al iniciar",
+      "subject": "Aplicación se cierra al iniciar",
+      "priorityId": "medium",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-002",
+      "statusId": "resolved",
+      "assetId": "ACT-014",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1014-01",
+          "createdAt": "2026-12-02T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-014",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por WhatsApp."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-12-02T09:26:13.032Z",
+        "recordedById": "USR-TECH-02"
+      },
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 24
+    },
+    {
+      "id": "INC-1015",
+      "requesterId": "USR-015",
+      "requesterName": "Empleado Demostración 15",
+      "requesterDepartmentId": "DEP-ADM",
+      "departmentId": "DEP-ADM",
+      "createdAt": "2026-12-01T09:26:13.032Z",
+      "updatedAt": "2026-12-01T09:26:13.032Z",
+      "channelId": "web",
+      "categoryId": "powershell",
+      "category": "PowerShell",
+      "description": "Solicitud de restablecimiento de contraseña",
+      "subject": "Solicitud de restablecimiento de contraseña",
+      "priorityId": "low",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": "TEC-003",
+      "statusId": "closed",
+      "assetId": "ACT-015",
+      "escalationLevel": "L2",
+      "observations": [
+        {
+          "id": "OBS-1015-01",
+          "createdAt": "2026-12-01T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-015",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Formulario."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-12-01T09:26:13.032Z",
+        "recordedById": "USR-TECH-03"
+      },
+      "userConfirmation": {
+        "confirmed": true,
+        "text": "Confirmación ficticia.",
+        "confirmedAt": "2026-12-01T09:26:13.032Z",
+        "confirmedById": "USR-015"
+      },
+      "closedAt": "2026-12-01T09:26:13.032Z",
+      "slaTargetHours": 72
+    },
+    {
+      "id": "INC-1016",
+      "requesterId": "USR-016",
+      "requesterName": "Empleado Demostración 16",
+      "requesterDepartmentId": "DEP-FIN",
+      "departmentId": "DEP-FIN",
+      "createdAt": "2026-11-30T09:26:13.032Z",
+      "updatedAt": "2026-11-30T09:26:13.032Z",
+      "channelId": "phone",
+      "categoryId": "active-directory",
+      "category": "Active Directory",
+      "description": "Impresora sin conexión",
+      "subject": "Impresora sin conexión",
+      "priorityId": "critical",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": "TEC-004",
+      "statusId": "new",
+      "assetId": "ACT-016",
+      "escalationLevel": "L2",
+      "observations": [
+        {
+          "id": "OBS-1016-01",
+          "createdAt": "2026-11-30T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-016",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Teléfono."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 4
+    },
+    {
+      "id": "INC-1017",
+      "requesterId": "USR-017",
+      "requesterName": "Empleado Demostración 17",
+      "requesterDepartmentId": "DEP-DIR",
+      "departmentId": "DEP-DIR",
+      "createdAt": "2026-11-29T09:26:13.032Z",
+      "updatedAt": "2026-11-29T09:26:13.032Z",
+      "channelId": "email",
+      "categoryId": "m365",
+      "category": "Microsoft 365",
+      "description": "Actualización pendiente de Windows",
+      "subject": "Actualización pendiente de Windows",
+      "priorityId": "high",
+      "supportLevelId": "L3",
+      "assignedTechnicianId": "TEC-005",
+      "statusId": "in-progress",
+      "assetId": "ACT-017",
+      "escalationLevel": "L3",
+      "observations": [
+        {
+          "id": "OBS-1017-01",
+          "createdAt": "2026-11-29T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-017",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Correo."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 8
+    },
+    {
+      "id": "INC-1018",
+      "requesterId": "USR-018",
+      "requesterName": "Empleado Demostración 18",
+      "requesterDepartmentId": "DEP-RH",
+      "departmentId": "DEP-RH",
+      "createdAt": "2026-11-28T09:26:13.032Z",
+      "updatedAt": "2026-11-28T09:26:13.032Z",
+      "channelId": "whatsapp",
+      "categoryId": "cybersecurity",
+      "category": "Ciberseguridad",
+      "description": "Sospecha de correo malicioso",
+      "subject": "Sospecha de correo malicioso",
+      "priorityId": "medium",
+      "supportLevelId": "L3",
+      "assignedTechnicianId": null,
+      "statusId": "waiting-user",
+      "assetId": "ACT-018",
+      "escalationLevel": "L3",
+      "observations": [
+        {
+          "id": "OBS-1018-01",
+          "createdAt": "2026-11-28T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-018",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por WhatsApp."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 24
+    },
+    {
+      "id": "INC-1019",
+      "requesterId": "USR-019",
+      "requesterName": "Empleado Demostración 19",
+      "requesterDepartmentId": "DEP-COM",
+      "departmentId": "DEP-COM",
+      "createdAt": "2026-11-27T09:26:13.032Z",
+      "updatedAt": "2026-11-27T09:26:13.032Z",
+      "channelId": "web",
+      "categoryId": "hardware",
+      "category": "Hardware",
+      "description": "Permisos de carpeta compartida",
+      "subject": "Permisos de carpeta compartida",
+      "priorityId": "low",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-001",
+      "statusId": "resolved",
+      "assetId": "ACT-019",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1019-01",
+          "createdAt": "2026-11-27T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-019",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Formulario."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-11-27T09:26:13.032Z",
+        "recordedById": "USR-TECH-01"
+      },
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 72
+    },
+    {
+      "id": "INC-1020",
+      "requesterId": "USR-020",
+      "requesterName": "Empleado Demostración 20",
+      "requesterDepartmentId": "DEP-MKT",
+      "departmentId": "DEP-MKT",
+      "createdAt": "2026-11-26T09:26:13.032Z",
+      "updatedAt": "2026-11-26T09:26:13.032Z",
+      "channelId": "phone",
+      "categoryId": "windows",
+      "category": "Windows",
+      "description": "VPN no conecta",
+      "subject": "VPN no conecta",
+      "priorityId": "critical",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-002",
+      "statusId": "closed",
+      "assetId": "ACT-020",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1020-01",
+          "createdAt": "2026-11-26T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-020",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Teléfono."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-11-26T09:26:13.032Z",
+        "recordedById": "USR-TECH-02"
+      },
+      "userConfirmation": {
+        "confirmed": true,
+        "text": "Confirmación ficticia.",
+        "confirmedAt": "2026-11-26T09:26:13.032Z",
+        "confirmedById": "USR-020"
+      },
+      "closedAt": "2026-11-26T09:26:13.032Z",
+      "slaTargetHours": 4
+    },
+    {
+      "id": "INC-1021",
+      "requesterId": "USR-021",
+      "requesterName": "Empleado Demostración 21",
+      "requesterDepartmentId": "DEP-IT",
+      "departmentId": "DEP-IT",
+      "createdAt": "2026-11-25T09:26:13.032Z",
+      "updatedAt": "2026-11-25T09:26:13.032Z",
+      "channelId": "email",
+      "categoryId": "software",
+      "category": "Software",
+      "description": "El equipo no inicia",
+      "subject": "El equipo no inicia",
+      "priorityId": "high",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": "TEC-003",
+      "statusId": "new",
+      "assetId": "ACT-021",
+      "escalationLevel": "L2",
+      "observations": [
+        {
+          "id": "OBS-1021-01",
+          "createdAt": "2026-11-25T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-021",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Correo."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 8
+    },
+    {
+      "id": "INC-1022",
+      "requesterId": "USR-022",
+      "requesterName": "Empleado Demostración 22",
+      "requesterDepartmentId": "DEP-ADM",
+      "departmentId": "DEP-ADM",
+      "createdAt": "2026-11-24T09:26:13.032Z",
+      "updatedAt": "2026-11-24T09:26:13.032Z",
+      "channelId": "whatsapp",
+      "categoryId": "networks",
+      "category": "Redes",
+      "description": "No hay conexión a la red",
+      "subject": "No hay conexión a la red",
+      "priorityId": "medium",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": "TEC-004",
+      "statusId": "in-progress",
+      "assetId": "ACT-022",
+      "escalationLevel": "L2",
+      "observations": [
+        {
+          "id": "OBS-1022-01",
+          "createdAt": "2026-11-24T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-022",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por WhatsApp."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 24
+    },
+    {
+      "id": "INC-1023",
+      "requesterId": "USR-023",
+      "requesterName": "Empleado Demostración 23",
+      "requesterDepartmentId": "DEP-FIN",
+      "departmentId": "DEP-FIN",
+      "createdAt": "2026-11-23T09:26:13.032Z",
+      "updatedAt": "2026-11-23T09:26:13.032Z",
+      "channelId": "web",
+      "categoryId": "cmd",
+      "category": "CMD",
+      "description": "Problema de acceso a Microsoft 365",
+      "subject": "Problema de acceso a Microsoft 365",
+      "priorityId": "low",
+      "supportLevelId": "L3",
+      "assignedTechnicianId": "TEC-005",
+      "statusId": "waiting-user",
+      "assetId": "ACT-023",
+      "escalationLevel": "L3",
+      "observations": [
+        {
+          "id": "OBS-1023-01",
+          "createdAt": "2026-11-23T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-023",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Formulario."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 72
+    },
+    {
+      "id": "INC-1024",
+      "requesterId": "USR-024",
+      "requesterName": "Empleado Demostración 24",
+      "requesterDepartmentId": "DEP-DIR",
+      "departmentId": "DEP-DIR",
+      "createdAt": "2026-11-22T09:26:13.032Z",
+      "updatedAt": "2026-11-22T09:26:13.032Z",
+      "channelId": "phone",
+      "categoryId": "powershell",
+      "category": "PowerShell",
+      "description": "Aplicación se cierra al iniciar",
+      "subject": "Aplicación se cierra al iniciar",
+      "priorityId": "critical",
+      "supportLevelId": "L3",
+      "assignedTechnicianId": "TEC-006",
+      "statusId": "resolved",
+      "assetId": "ACT-024",
+      "escalationLevel": "L3",
+      "observations": [
+        {
+          "id": "OBS-1024-01",
+          "createdAt": "2026-11-22T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-024",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Teléfono."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-11-22T09:26:13.032Z",
+        "recordedById": "USR-TECH-06"
+      },
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 4
+    },
+    {
+      "id": "INC-1025",
+      "requesterId": "USR-025",
+      "requesterName": "Empleado Demostración 25",
+      "requesterDepartmentId": "DEP-RH",
+      "departmentId": "DEP-RH",
+      "createdAt": "2026-11-21T09:26:13.032Z",
+      "updatedAt": "2026-11-21T09:26:13.032Z",
+      "channelId": "email",
+      "categoryId": "active-directory",
+      "category": "Active Directory",
+      "description": "Solicitud de restablecimiento de contraseña",
+      "subject": "Solicitud de restablecimiento de contraseña",
+      "priorityId": "high",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-001",
+      "statusId": "closed",
+      "assetId": "ACT-025",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1025-01",
+          "createdAt": "2026-11-21T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-025",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Correo."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-11-21T09:26:13.032Z",
+        "recordedById": "USR-TECH-01"
+      },
+      "userConfirmation": {
+        "confirmed": true,
+        "text": "Confirmación ficticia.",
+        "confirmedAt": "2026-11-21T09:26:13.032Z",
+        "confirmedById": "USR-025"
+      },
+      "closedAt": "2026-11-21T09:26:13.032Z",
+      "slaTargetHours": 8
+    },
+    {
+      "id": "INC-1026",
+      "requesterId": "USR-026",
+      "requesterName": "Empleado Demostración 26",
+      "requesterDepartmentId": "DEP-COM",
+      "departmentId": "DEP-COM",
+      "createdAt": "2026-11-20T09:26:13.032Z",
+      "updatedAt": "2026-11-20T09:26:13.032Z",
+      "channelId": "whatsapp",
+      "categoryId": "m365",
+      "category": "Microsoft 365",
+      "description": "Impresora sin conexión",
+      "subject": "Impresora sin conexión",
+      "priorityId": "medium",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-002",
+      "statusId": "new",
+      "assetId": "ACT-026",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1026-01",
+          "createdAt": "2026-11-20T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-026",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por WhatsApp."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 24
+    },
+    {
+      "id": "INC-1027",
+      "requesterId": "USR-027",
+      "requesterName": "Empleado Demostración 27",
+      "requesterDepartmentId": "DEP-MKT",
+      "departmentId": "DEP-MKT",
+      "createdAt": "2026-12-16T09:26:13.032Z",
+      "updatedAt": "2026-12-16T09:26:13.032Z",
+      "channelId": "web",
+      "categoryId": "cybersecurity",
+      "category": "Ciberseguridad",
+      "description": "Actualización pendiente de Windows",
+      "subject": "Actualización pendiente de Windows",
+      "priorityId": "low",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": null,
+      "statusId": "in-progress",
+      "assetId": "ACT-027",
+      "escalationLevel": "L2",
+      "observations": [
+        {
+          "id": "OBS-1027-01",
+          "createdAt": "2026-12-16T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-027",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Formulario."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 72
+    },
+    {
+      "id": "INC-1028",
+      "requesterId": "USR-028",
+      "requesterName": "Empleado Demostración 28",
+      "requesterDepartmentId": "DEP-IT",
+      "departmentId": "DEP-IT",
+      "createdAt": "2026-12-15T09:26:13.032Z",
+      "updatedAt": "2026-12-15T09:26:13.032Z",
+      "channelId": "phone",
+      "categoryId": "hardware",
+      "category": "Hardware",
+      "description": "Sospecha de correo malicioso",
+      "subject": "Sospecha de correo malicioso",
+      "priorityId": "critical",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": "TEC-004",
+      "statusId": "waiting-user",
+      "assetId": "ACT-028",
+      "escalationLevel": "L2",
+      "observations": [
+        {
+          "id": "OBS-1028-01",
+          "createdAt": "2026-12-15T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-028",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Teléfono."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 4
+    },
+    {
+      "id": "INC-1029",
+      "requesterId": "USR-029",
+      "requesterName": "Empleado Demostración 29",
+      "requesterDepartmentId": "DEP-ADM",
+      "departmentId": "DEP-ADM",
+      "createdAt": "2026-12-14T09:26:13.032Z",
+      "updatedAt": "2026-12-14T09:26:13.032Z",
+      "channelId": "email",
+      "categoryId": "windows",
+      "category": "Windows",
+      "description": "Permisos de carpeta compartida",
+      "subject": "Permisos de carpeta compartida",
+      "priorityId": "high",
+      "supportLevelId": "L3",
+      "assignedTechnicianId": "TEC-005",
+      "statusId": "resolved",
+      "assetId": "ACT-029",
+      "escalationLevel": "L3",
+      "observations": [
+        {
+          "id": "OBS-1029-01",
+          "createdAt": "2026-12-14T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-029",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Correo."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-12-14T09:26:13.032Z",
+        "recordedById": "USR-TECH-05"
+      },
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 8
+    },
+    {
+      "id": "INC-1030",
+      "requesterId": "USR-030",
+      "requesterName": "Empleado Demostración 30",
+      "requesterDepartmentId": "DEP-FIN",
+      "departmentId": "DEP-FIN",
+      "createdAt": "2026-12-13T09:26:13.032Z",
+      "updatedAt": "2026-12-13T09:26:13.032Z",
+      "channelId": "whatsapp",
+      "categoryId": "software",
+      "category": "Software",
+      "description": "VPN no conecta",
+      "subject": "VPN no conecta",
+      "priorityId": "medium",
+      "supportLevelId": "L3",
+      "assignedTechnicianId": "TEC-006",
+      "statusId": "closed",
+      "assetId": "ACT-030",
+      "escalationLevel": "L3",
+      "observations": [
+        {
+          "id": "OBS-1030-01",
+          "createdAt": "2026-12-13T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-030",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por WhatsApp."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-12-13T09:26:13.032Z",
+        "recordedById": "USR-TECH-06"
+      },
+      "userConfirmation": {
+        "confirmed": true,
+        "text": "Confirmación ficticia.",
+        "confirmedAt": "2026-12-13T09:26:13.032Z",
+        "confirmedById": "USR-030"
+      },
+      "closedAt": "2026-12-13T09:26:13.032Z",
+      "slaTargetHours": 24
+    },
+    {
+      "id": "INC-1031",
+      "requesterId": "USR-001",
+      "requesterName": "Empleado Demostración 01",
+      "requesterDepartmentId": "DEP-ADM",
+      "departmentId": "DEP-ADM",
+      "createdAt": "2026-12-12T09:26:13.032Z",
+      "updatedAt": "2026-12-12T09:26:13.032Z",
+      "channelId": "web",
+      "categoryId": "networks",
+      "category": "Redes",
+      "description": "El equipo no inicia",
+      "subject": "El equipo no inicia",
+      "priorityId": "low",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-001",
+      "statusId": "new",
+      "assetId": "ACT-031",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1031-01",
+          "createdAt": "2026-12-12T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-001",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Formulario."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 72
+    },
+    {
+      "id": "INC-1032",
+      "requesterId": "USR-002",
+      "requesterName": "Empleado Demostración 02",
+      "requesterDepartmentId": "DEP-FIN",
+      "departmentId": "DEP-FIN",
+      "createdAt": "2026-12-11T09:26:13.032Z",
+      "updatedAt": "2026-12-11T09:26:13.032Z",
+      "channelId": "phone",
+      "categoryId": "cmd",
+      "category": "CMD",
+      "description": "No hay conexión a la red",
+      "subject": "No hay conexión a la red",
+      "priorityId": "critical",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-002",
+      "statusId": "in-progress",
+      "assetId": "ACT-032",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1032-01",
+          "createdAt": "2026-12-11T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-002",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Teléfono."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 4
+    },
+    {
+      "id": "INC-1033",
+      "requesterId": "USR-003",
+      "requesterName": "Empleado Demostración 03",
+      "requesterDepartmentId": "DEP-DIR",
+      "departmentId": "DEP-DIR",
+      "createdAt": "2026-12-10T09:26:13.032Z",
+      "updatedAt": "2026-12-10T09:26:13.032Z",
+      "channelId": "email",
+      "categoryId": "powershell",
+      "category": "PowerShell",
+      "description": "Problema de acceso a Microsoft 365",
+      "subject": "Problema de acceso a Microsoft 365",
+      "priorityId": "high",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": "TEC-003",
+      "statusId": "waiting-user",
+      "assetId": "ACT-033",
+      "escalationLevel": "L2",
+      "observations": [
+        {
+          "id": "OBS-1033-01",
+          "createdAt": "2026-12-10T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-003",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Correo."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 8
+    },
+    {
+      "id": "INC-1034",
+      "requesterId": "USR-004",
+      "requesterName": "Empleado Demostración 04",
+      "requesterDepartmentId": "DEP-RH",
+      "departmentId": "DEP-RH",
+      "createdAt": "2026-12-09T09:26:13.032Z",
+      "updatedAt": "2026-12-09T09:26:13.032Z",
+      "channelId": "whatsapp",
+      "categoryId": "active-directory",
+      "category": "Active Directory",
+      "description": "Aplicación se cierra al iniciar",
+      "subject": "Aplicación se cierra al iniciar",
+      "priorityId": "medium",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": "TEC-004",
+      "statusId": "resolved",
+      "assetId": "ACT-034",
+      "escalationLevel": "L2",
+      "observations": [
+        {
+          "id": "OBS-1034-01",
+          "createdAt": "2026-12-09T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-004",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por WhatsApp."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-12-09T09:26:13.032Z",
+        "recordedById": "USR-TECH-04"
+      },
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 24
+    },
+    {
+      "id": "INC-1035",
+      "requesterId": "USR-005",
+      "requesterName": "Empleado Demostración 05",
+      "requesterDepartmentId": "DEP-COM",
+      "departmentId": "DEP-COM",
+      "createdAt": "2026-12-08T09:26:13.032Z",
+      "updatedAt": "2026-12-08T09:26:13.032Z",
+      "channelId": "web",
+      "categoryId": "m365",
+      "category": "Microsoft 365",
+      "description": "Solicitud de restablecimiento de contraseña",
+      "subject": "Solicitud de restablecimiento de contraseña",
+      "priorityId": "low",
+      "supportLevelId": "L3",
+      "assignedTechnicianId": "TEC-005",
+      "statusId": "closed",
+      "assetId": "ACT-035",
+      "escalationLevel": "L3",
+      "observations": [
+        {
+          "id": "OBS-1035-01",
+          "createdAt": "2026-12-08T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-005",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Formulario."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-12-08T09:26:13.032Z",
+        "recordedById": "USR-TECH-05"
+      },
+      "userConfirmation": {
+        "confirmed": true,
+        "text": "Confirmación ficticia.",
+        "confirmedAt": "2026-12-08T09:26:13.032Z",
+        "confirmedById": "USR-005"
+      },
+      "closedAt": "2026-12-08T09:26:13.032Z",
+      "slaTargetHours": 72
+    },
+    {
+      "id": "INC-1036",
+      "requesterId": "USR-006",
+      "requesterName": "Empleado Demostración 06",
+      "requesterDepartmentId": "DEP-MKT",
+      "departmentId": "DEP-MKT",
+      "createdAt": "2026-12-07T09:26:13.032Z",
+      "updatedAt": "2026-12-07T09:26:13.032Z",
+      "channelId": "phone",
+      "categoryId": "cybersecurity",
+      "category": "Ciberseguridad",
+      "description": "Impresora sin conexión",
+      "subject": "Impresora sin conexión",
+      "priorityId": "critical",
+      "supportLevelId": "L3",
+      "assignedTechnicianId": null,
+      "statusId": "new",
+      "assetId": "ACT-036",
+      "escalationLevel": "L3",
+      "observations": [
+        {
+          "id": "OBS-1036-01",
+          "createdAt": "2026-12-07T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-006",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Teléfono."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 4
+    },
+    {
+      "id": "INC-1037",
+      "requesterId": "USR-007",
+      "requesterName": "Empleado Demostración 07",
+      "requesterDepartmentId": "DEP-IT",
+      "departmentId": "DEP-IT",
+      "createdAt": "2026-12-06T09:26:13.032Z",
+      "updatedAt": "2026-12-06T09:26:13.032Z",
+      "channelId": "email",
+      "categoryId": "hardware",
+      "category": "Hardware",
+      "description": "Actualización pendiente de Windows",
+      "subject": "Actualización pendiente de Windows",
+      "priorityId": "high",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-001",
+      "statusId": "in-progress",
+      "assetId": "ACT-037",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1037-01",
+          "createdAt": "2026-12-06T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-007",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Correo."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 8
+    },
+    {
+      "id": "INC-1038",
+      "requesterId": "USR-008",
+      "requesterName": "Empleado Demostración 08",
+      "requesterDepartmentId": "DEP-ADM",
+      "departmentId": "DEP-ADM",
+      "createdAt": "2026-12-05T09:26:13.032Z",
+      "updatedAt": "2026-12-05T09:26:13.032Z",
+      "channelId": "whatsapp",
+      "categoryId": "windows",
+      "category": "Windows",
+      "description": "Sospecha de correo malicioso",
+      "subject": "Sospecha de correo malicioso",
+      "priorityId": "medium",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-002",
+      "statusId": "waiting-user",
+      "assetId": "ACT-038",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1038-01",
+          "createdAt": "2026-12-05T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-008",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por WhatsApp."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 24
+    },
+    {
+      "id": "INC-1039",
+      "requesterId": "USR-009",
+      "requesterName": "Empleado Demostración 09",
+      "requesterDepartmentId": "DEP-FIN",
+      "departmentId": "DEP-FIN",
+      "createdAt": "2026-12-04T09:26:13.032Z",
+      "updatedAt": "2026-12-04T09:26:13.032Z",
+      "channelId": "web",
+      "categoryId": "software",
+      "category": "Software",
+      "description": "Permisos de carpeta compartida",
+      "subject": "Permisos de carpeta compartida",
+      "priorityId": "low",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": "TEC-003",
+      "statusId": "resolved",
+      "assetId": "ACT-039",
+      "escalationLevel": "L2",
+      "observations": [
+        {
+          "id": "OBS-1039-01",
+          "createdAt": "2026-12-04T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-009",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Formulario."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-12-04T09:26:13.032Z",
+        "recordedById": "USR-TECH-03"
+      },
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 72
+    },
+    {
+      "id": "INC-1040",
+      "requesterId": "USR-010",
+      "requesterName": "Empleado Demostración 10",
+      "requesterDepartmentId": "DEP-DIR",
+      "departmentId": "DEP-DIR",
+      "createdAt": "2026-12-03T09:26:13.032Z",
+      "updatedAt": "2026-12-03T09:26:13.032Z",
+      "channelId": "phone",
+      "categoryId": "networks",
+      "category": "Redes",
+      "description": "VPN no conecta",
+      "subject": "VPN no conecta",
+      "priorityId": "critical",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": "TEC-004",
+      "statusId": "closed",
+      "assetId": "ACT-040",
+      "escalationLevel": "L2",
+      "observations": [
+        {
+          "id": "OBS-1040-01",
+          "createdAt": "2026-12-03T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-010",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Teléfono."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-12-03T09:26:13.032Z",
+        "recordedById": "USR-TECH-04"
+      },
+      "userConfirmation": {
+        "confirmed": true,
+        "text": "Confirmación ficticia.",
+        "confirmedAt": "2026-12-03T09:26:13.032Z",
+        "confirmedById": "USR-010"
+      },
+      "closedAt": "2026-12-03T09:26:13.032Z",
+      "slaTargetHours": 4
+    },
+    {
+      "id": "INC-1041",
+      "requesterId": "USR-011",
+      "requesterName": "Empleado Demostración 11",
+      "requesterDepartmentId": "DEP-RH",
+      "departmentId": "DEP-RH",
+      "createdAt": "2026-12-02T09:26:13.032Z",
+      "updatedAt": "2026-12-02T09:26:13.032Z",
+      "channelId": "email",
+      "categoryId": "cmd",
+      "category": "CMD",
+      "description": "El equipo no inicia",
+      "subject": "El equipo no inicia",
+      "priorityId": "high",
+      "supportLevelId": "L3",
+      "assignedTechnicianId": "TEC-005",
+      "statusId": "new",
+      "assetId": "ACT-001",
+      "escalationLevel": "L3",
+      "observations": [
+        {
+          "id": "OBS-1041-01",
+          "createdAt": "2026-12-02T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-011",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Correo."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 8
+    },
+    {
+      "id": "INC-1042",
+      "requesterId": "USR-012",
+      "requesterName": "Empleado Demostración 12",
+      "requesterDepartmentId": "DEP-COM",
+      "departmentId": "DEP-COM",
+      "createdAt": "2026-12-01T09:26:13.032Z",
+      "updatedAt": "2026-12-01T09:26:13.032Z",
+      "channelId": "whatsapp",
+      "categoryId": "powershell",
+      "category": "PowerShell",
+      "description": "No hay conexión a la red",
+      "subject": "No hay conexión a la red",
+      "priorityId": "medium",
+      "supportLevelId": "L3",
+      "assignedTechnicianId": "TEC-006",
+      "statusId": "in-progress",
+      "assetId": "ACT-002",
+      "escalationLevel": "L3",
+      "observations": [
+        {
+          "id": "OBS-1042-01",
+          "createdAt": "2026-12-01T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-012",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por WhatsApp."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 24
+    },
+    {
+      "id": "INC-1043",
+      "requesterId": "USR-013",
+      "requesterName": "Empleado Demostración 13",
+      "requesterDepartmentId": "DEP-MKT",
+      "departmentId": "DEP-MKT",
+      "createdAt": "2026-11-30T09:26:13.032Z",
+      "updatedAt": "2026-11-30T09:26:13.032Z",
+      "channelId": "web",
+      "categoryId": "active-directory",
+      "category": "Active Directory",
+      "description": "Problema de acceso a Microsoft 365",
+      "subject": "Problema de acceso a Microsoft 365",
+      "priorityId": "low",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-001",
+      "statusId": "waiting-user",
+      "assetId": "ACT-003",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1043-01",
+          "createdAt": "2026-11-30T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-013",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Formulario."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 72
+    },
+    {
+      "id": "INC-1044",
+      "requesterId": "USR-014",
+      "requesterName": "Empleado Demostración 14",
+      "requesterDepartmentId": "DEP-IT",
+      "departmentId": "DEP-IT",
+      "createdAt": "2026-11-29T09:26:13.032Z",
+      "updatedAt": "2026-11-29T09:26:13.032Z",
+      "channelId": "phone",
+      "categoryId": "m365",
+      "category": "Microsoft 365",
+      "description": "Aplicación se cierra al iniciar",
+      "subject": "Aplicación se cierra al iniciar",
+      "priorityId": "critical",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-002",
+      "statusId": "resolved",
+      "assetId": "ACT-004",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1044-01",
+          "createdAt": "2026-11-29T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-014",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Teléfono."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-11-29T09:26:13.032Z",
+        "recordedById": "USR-TECH-02"
+      },
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 4
+    },
+    {
+      "id": "INC-1045",
+      "requesterId": "USR-015",
+      "requesterName": "Empleado Demostración 15",
+      "requesterDepartmentId": "DEP-ADM",
+      "departmentId": "DEP-ADM",
+      "createdAt": "2026-11-28T09:26:13.032Z",
+      "updatedAt": "2026-11-28T09:26:13.032Z",
+      "channelId": "email",
+      "categoryId": "cybersecurity",
+      "category": "Ciberseguridad",
+      "description": "Solicitud de restablecimiento de contraseña",
+      "subject": "Solicitud de restablecimiento de contraseña",
+      "priorityId": "high",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": null,
+      "statusId": "closed",
+      "assetId": "ACT-005",
+      "escalationLevel": "L2",
+      "observations": [
+        {
+          "id": "OBS-1045-01",
+          "createdAt": "2026-11-28T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-015",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Correo."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-11-28T09:26:13.032Z",
+        "recordedById": "USR-TECH-03"
+      },
+      "userConfirmation": {
+        "confirmed": true,
+        "text": "Confirmación ficticia.",
+        "confirmedAt": "2026-11-28T09:26:13.032Z",
+        "confirmedById": "USR-015"
+      },
+      "closedAt": "2026-11-28T09:26:13.032Z",
+      "slaTargetHours": 8
+    },
+    {
+      "id": "INC-1046",
+      "requesterId": "USR-016",
+      "requesterName": "Empleado Demostración 16",
+      "requesterDepartmentId": "DEP-FIN",
+      "departmentId": "DEP-FIN",
+      "createdAt": "2026-11-27T09:26:13.032Z",
+      "updatedAt": "2026-11-27T09:26:13.032Z",
+      "channelId": "whatsapp",
+      "categoryId": "hardware",
+      "category": "Hardware",
+      "description": "Impresora sin conexión",
+      "subject": "Impresora sin conexión",
+      "priorityId": "medium",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": "TEC-004",
+      "statusId": "new",
+      "assetId": "ACT-006",
+      "escalationLevel": "L2",
+      "observations": [
+        {
+          "id": "OBS-1046-01",
+          "createdAt": "2026-11-27T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-016",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por WhatsApp."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 24
+    },
+    {
+      "id": "INC-1047",
+      "requesterId": "USR-017",
+      "requesterName": "Empleado Demostración 17",
+      "requesterDepartmentId": "DEP-DIR",
+      "departmentId": "DEP-DIR",
+      "createdAt": "2026-11-26T09:26:13.032Z",
+      "updatedAt": "2026-11-26T09:26:13.032Z",
+      "channelId": "web",
+      "categoryId": "windows",
+      "category": "Windows",
+      "description": "Actualización pendiente de Windows",
+      "subject": "Actualización pendiente de Windows",
+      "priorityId": "low",
+      "supportLevelId": "L3",
+      "assignedTechnicianId": "TEC-005",
+      "statusId": "in-progress",
+      "assetId": "ACT-007",
+      "escalationLevel": "L3",
+      "observations": [
+        {
+          "id": "OBS-1047-01",
+          "createdAt": "2026-11-26T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-017",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Formulario."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 72
+    },
+    {
+      "id": "INC-1048",
+      "requesterId": "USR-018",
+      "requesterName": "Empleado Demostración 18",
+      "requesterDepartmentId": "DEP-RH",
+      "departmentId": "DEP-RH",
+      "createdAt": "2026-11-25T09:26:13.032Z",
+      "updatedAt": "2026-11-25T09:26:13.032Z",
+      "channelId": "phone",
+      "categoryId": "software",
+      "category": "Software",
+      "description": "Sospecha de correo malicioso",
+      "subject": "Sospecha de correo malicioso",
+      "priorityId": "critical",
+      "supportLevelId": "L3",
+      "assignedTechnicianId": "TEC-006",
+      "statusId": "waiting-user",
+      "assetId": "ACT-008",
+      "escalationLevel": "L3",
+      "observations": [
+        {
+          "id": "OBS-1048-01",
+          "createdAt": "2026-11-25T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-018",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Teléfono."
+        }
+      ],
+      "comments": [],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 4
+    },
+    {
+      "id": "INC-1049",
+      "requesterId": "USR-019",
+      "requesterName": "Empleado Demostración 19",
+      "requesterDepartmentId": "DEP-COM",
+      "departmentId": "DEP-COM",
+      "createdAt": "2026-11-24T09:26:13.032Z",
+      "updatedAt": "2026-11-24T09:26:13.032Z",
+      "channelId": "email",
+      "categoryId": "networks",
+      "category": "Redes",
+      "description": "Permisos de carpeta compartida",
+      "subject": "Permisos de carpeta compartida",
+      "priorityId": "high",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-001",
+      "statusId": "resolved",
+      "assetId": "ACT-009",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1049-01",
+          "createdAt": "2026-11-24T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-019",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por Correo."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-11-24T09:26:13.032Z",
+        "recordedById": "USR-TECH-01"
+      },
+      "userConfirmation": null,
+      "closedAt": null,
+      "slaTargetHours": 8
+    },
+    {
+      "id": "INC-1050",
+      "requesterId": "USR-020",
+      "requesterName": "Empleado Demostración 20",
+      "requesterDepartmentId": "DEP-MKT",
+      "departmentId": "DEP-MKT",
+      "createdAt": "2026-11-23T09:26:13.032Z",
+      "updatedAt": "2026-11-23T09:26:13.032Z",
+      "channelId": "whatsapp",
+      "categoryId": "cmd",
+      "category": "CMD",
+      "description": "VPN no conecta",
+      "subject": "VPN no conecta",
+      "priorityId": "medium",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-002",
+      "statusId": "closed",
+      "assetId": "ACT-010",
+      "escalationLevel": "L1",
+      "observations": [
+        {
+          "id": "OBS-1050-01",
+          "createdAt": "2026-11-23T09:26:13.032Z",
+          "authorType": "user",
+          "authorId": "USR-020",
+          "kind": "registro",
+          "text": "Incidencia ficticia de demostración recibida por WhatsApp."
+        }
+      ],
+      "comments": [],
+      "resolution": {
+        "text": "Solución de demostración documentada.",
+        "recordedAt": "2026-11-23T09:26:13.032Z",
+        "recordedById": "USR-TECH-02"
+      },
+      "userConfirmation": {
+        "confirmed": true,
+        "text": "Confirmación ficticia.",
+        "confirmedAt": "2026-11-23T09:26:13.032Z",
+        "confirmedById": "USR-020"
+      },
+      "closedAt": "2026-11-23T09:26:13.032Z",
+      "slaTargetHours": 24
+    }
+  ],
+  "assets": [
+    {
+      "id": "ACT-001",
+      "inventoryCode": "CH-2026-0001",
+      "type": "Ordenador",
+      "brand": "Lenovo",
+      "model": "Modelo Demo 01",
+      "serialNumber": "DEMO-SN-00001",
+      "processor": "Procesador Demo i7",
+      "ramGb": 8,
+      "storageGb": 256,
+      "operatingSystem": "Windows 11 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-001",
+      "employeeId": "TRB-001",
+      "departmentId": "DEP-ADM",
+      "ipAddress": "192.0.2.11",
+      "status": "maintenance",
+      "acquiredAt": "2023-01-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1001",
+        "INC-1041"
+      ]
+    },
+    {
+      "id": "ACT-002",
+      "inventoryCode": "CH-2026-0002",
+      "type": "Portátil",
+      "brand": "Dell",
+      "model": "Modelo Demo 02",
+      "serialNumber": "DEMO-SN-00002",
+      "processor": "Procesador Demo i5",
+      "ramGb": 16,
+      "storageGb": 512,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-002",
+      "employeeId": "TRB-002",
+      "departmentId": "DEP-FIN",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2024-02-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1002",
+        "INC-1042"
+      ]
+    },
+    {
+      "id": "ACT-003",
+      "inventoryCode": "CH-2026-0003",
+      "type": "Monitor",
+      "brand": "HP",
+      "model": "Modelo Demo 03",
+      "serialNumber": "DEMO-SN-00003",
+      "processor": "Procesador Demo i5",
+      "ramGb": 32,
+      "storageGb": 1024,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-003",
+      "employeeId": "TRB-003",
+      "departmentId": "DEP-DIR",
+      "ipAddress": "192.0.2.13",
+      "status": "active",
+      "acquiredAt": "2025-03-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1003",
+        "INC-1043"
+      ]
+    },
+    {
+      "id": "ACT-004",
+      "inventoryCode": "CH-2026-0004",
+      "type": "Impresora",
+      "brand": "Acer",
+      "model": "Modelo Demo 04",
+      "serialNumber": "DEMO-SN-00004",
+      "processor": "Procesador Demo i7",
+      "ramGb": 8,
+      "storageGb": 256,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-004",
+      "employeeId": "TRB-004",
+      "departmentId": "DEP-RH",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2026-04-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1004",
+        "INC-1044"
+      ]
+    },
+    {
+      "id": "ACT-005",
+      "inventoryCode": "CH-2026-0005",
+      "type": "Servidor",
+      "brand": "Microsoft",
+      "model": "Modelo Demo 05",
+      "serialNumber": "DEMO-SN-00005",
+      "processor": "Procesador Demo i5",
+      "ramGb": 16,
+      "storageGb": 512,
+      "operatingSystem": "Windows 11 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-005",
+      "employeeId": "TRB-005",
+      "departmentId": "DEP-COM",
+      "ipAddress": "192.0.2.15",
+      "status": "active",
+      "acquiredAt": "2023-05-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1005",
+        "INC-1045"
+      ]
+    },
+    {
+      "id": "ACT-006",
+      "inventoryCode": "CH-2026-0006",
+      "type": "Dispositivo de red",
+      "brand": "Lenovo",
+      "model": "Modelo Demo 06",
+      "serialNumber": "DEMO-SN-00006",
+      "processor": "Procesador Demo i5",
+      "ramGb": 32,
+      "storageGb": 1024,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-006",
+      "employeeId": "TRB-006",
+      "departmentId": "DEP-MKT",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2024-06-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1006",
+        "INC-1046"
+      ]
+    },
+    {
+      "id": "ACT-007",
+      "inventoryCode": "CH-2026-0007",
+      "type": "Periférico",
+      "brand": "Dell",
+      "model": "Modelo Demo 07",
+      "serialNumber": "DEMO-SN-00007",
+      "processor": "Procesador Demo i7",
+      "ramGb": 8,
+      "storageGb": 256,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-007",
+      "employeeId": "TRB-007",
+      "departmentId": "DEP-IT",
+      "ipAddress": "192.0.2.17",
+      "status": "active",
+      "acquiredAt": "2025-07-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1007",
+        "INC-1047"
+      ]
+    },
+    {
+      "id": "ACT-008",
+      "inventoryCode": "CH-2026-0008",
+      "type": "Ordenador",
+      "brand": "HP",
+      "model": "Modelo Demo 08",
+      "serialNumber": "DEMO-SN-00008",
+      "processor": "Procesador Demo i5",
+      "ramGb": 16,
+      "storageGb": 512,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-008",
+      "employeeId": "TRB-008",
+      "departmentId": "DEP-ADM",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2026-08-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1008",
+        "INC-1048"
+      ]
+    },
+    {
+      "id": "ACT-009",
+      "inventoryCode": "CH-2026-0009",
+      "type": "Portátil",
+      "brand": "Acer",
+      "model": "Modelo Demo 09",
+      "serialNumber": "DEMO-SN-00009",
+      "processor": "Procesador Demo i5",
+      "ramGb": 32,
+      "storageGb": 1024,
+      "operatingSystem": "Windows 11 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-009",
+      "employeeId": "TRB-009",
+      "departmentId": "DEP-FIN",
+      "ipAddress": "192.0.2.19",
+      "status": "active",
+      "acquiredAt": "2023-09-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1009",
+        "INC-1049"
+      ]
+    },
+    {
+      "id": "ACT-010",
+      "inventoryCode": "CH-2026-0010",
+      "type": "Monitor",
+      "brand": "Microsoft",
+      "model": "Modelo Demo 10",
+      "serialNumber": "DEMO-SN-00010",
+      "processor": "Procesador Demo i7",
+      "ramGb": 8,
+      "storageGb": 256,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-010",
+      "employeeId": "TRB-010",
+      "departmentId": "DEP-DIR",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2024-10-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1010",
+        "INC-1050"
+      ]
+    },
+    {
+      "id": "ACT-011",
+      "inventoryCode": "CH-2026-0011",
+      "type": "Impresora",
+      "brand": "Lenovo",
+      "model": "Modelo Demo 11",
+      "serialNumber": "DEMO-SN-00011",
+      "processor": "Procesador Demo i5",
+      "ramGb": 16,
+      "storageGb": 512,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-011",
+      "employeeId": "TRB-011",
+      "departmentId": "DEP-RH",
+      "ipAddress": "192.0.2.21",
+      "status": "active",
+      "acquiredAt": "2025-11-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1011"
+      ]
+    },
+    {
+      "id": "ACT-012",
+      "inventoryCode": "CH-2026-0012",
+      "type": "Servidor",
+      "brand": "Dell",
+      "model": "Modelo Demo 12",
+      "serialNumber": "DEMO-SN-00012",
+      "processor": "Procesador Demo i5",
+      "ramGb": 32,
+      "storageGb": 1024,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-012",
+      "employeeId": "TRB-012",
+      "departmentId": "DEP-COM",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2026-12-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1012"
+      ]
+    },
+    {
+      "id": "ACT-013",
+      "inventoryCode": "CH-2026-0013",
+      "type": "Dispositivo de red",
+      "brand": "HP",
+      "model": "Modelo Demo 13",
+      "serialNumber": "DEMO-SN-00013",
+      "processor": "Procesador Demo i7",
+      "ramGb": 8,
+      "storageGb": 256,
+      "operatingSystem": "Windows 11 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-013",
+      "employeeId": "TRB-013",
+      "departmentId": "DEP-MKT",
+      "ipAddress": "192.0.2.23",
+      "status": "active",
+      "acquiredAt": "2023-01-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1013"
+      ]
+    },
+    {
+      "id": "ACT-014",
+      "inventoryCode": "CH-2026-0014",
+      "type": "Periférico",
+      "brand": "Acer",
+      "model": "Modelo Demo 14",
+      "serialNumber": "DEMO-SN-00014",
+      "processor": "Procesador Demo i5",
+      "ramGb": 16,
+      "storageGb": 512,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-014",
+      "employeeId": "TRB-014",
+      "departmentId": "DEP-IT",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2024-02-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1014"
+      ]
+    },
+    {
+      "id": "ACT-015",
+      "inventoryCode": "CH-2026-0015",
+      "type": "Ordenador",
+      "brand": "Microsoft",
+      "model": "Modelo Demo 15",
+      "serialNumber": "DEMO-SN-00015",
+      "processor": "Procesador Demo i5",
+      "ramGb": 32,
+      "storageGb": 1024,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-015",
+      "employeeId": "TRB-015",
+      "departmentId": "DEP-ADM",
+      "ipAddress": "192.0.2.25",
+      "status": "active",
+      "acquiredAt": "2025-03-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1015"
+      ]
+    },
+    {
+      "id": "ACT-016",
+      "inventoryCode": "CH-2026-0016",
+      "type": "Portátil",
+      "brand": "Lenovo",
+      "model": "Modelo Demo 16",
+      "serialNumber": "DEMO-SN-00016",
+      "processor": "Procesador Demo i7",
+      "ramGb": 8,
+      "storageGb": 256,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-016",
+      "employeeId": "TRB-016",
+      "departmentId": "DEP-FIN",
+      "ipAddress": null,
+      "status": "maintenance",
+      "acquiredAt": "2026-04-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1016"
+      ]
+    },
+    {
+      "id": "ACT-017",
+      "inventoryCode": "CH-2026-0017",
+      "type": "Monitor",
+      "brand": "Dell",
+      "model": "Modelo Demo 17",
+      "serialNumber": "DEMO-SN-00017",
+      "processor": "Procesador Demo i5",
+      "ramGb": 16,
+      "storageGb": 512,
+      "operatingSystem": "Windows 11 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-017",
+      "employeeId": "TRB-017",
+      "departmentId": "DEP-DIR",
+      "ipAddress": "192.0.2.27",
+      "status": "active",
+      "acquiredAt": "2023-05-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1017"
+      ]
+    },
+    {
+      "id": "ACT-018",
+      "inventoryCode": "CH-2026-0018",
+      "type": "Impresora",
+      "brand": "HP",
+      "model": "Modelo Demo 18",
+      "serialNumber": "DEMO-SN-00018",
+      "processor": "Procesador Demo i5",
+      "ramGb": 32,
+      "storageGb": 1024,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-018",
+      "employeeId": "TRB-018",
+      "departmentId": "DEP-RH",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2024-06-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1018"
+      ]
+    },
+    {
+      "id": "ACT-019",
+      "inventoryCode": "CH-2026-0019",
+      "type": "Servidor",
+      "brand": "Acer",
+      "model": "Modelo Demo 19",
+      "serialNumber": "DEMO-SN-00019",
+      "processor": "Procesador Demo i7",
+      "ramGb": 8,
+      "storageGb": 256,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-019",
+      "employeeId": "TRB-019",
+      "departmentId": "DEP-COM",
+      "ipAddress": "192.0.2.29",
+      "status": "active",
+      "acquiredAt": "2025-07-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1019"
+      ]
+    },
+    {
+      "id": "ACT-020",
+      "inventoryCode": "CH-2026-0020",
+      "type": "Dispositivo de red",
+      "brand": "Microsoft",
+      "model": "Modelo Demo 20",
+      "serialNumber": "DEMO-SN-00020",
+      "processor": "Procesador Demo i5",
+      "ramGb": 16,
+      "storageGb": 512,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-020",
+      "employeeId": "TRB-020",
+      "departmentId": "DEP-MKT",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2026-08-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1020"
+      ]
+    },
+    {
+      "id": "ACT-021",
+      "inventoryCode": "CH-2026-0021",
+      "type": "Periférico",
+      "brand": "Lenovo",
+      "model": "Modelo Demo 21",
+      "serialNumber": "DEMO-SN-00021",
+      "processor": "Procesador Demo i5",
+      "ramGb": 32,
+      "storageGb": 1024,
+      "operatingSystem": "Windows 11 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-021",
+      "employeeId": "TRB-021",
+      "departmentId": "DEP-IT",
+      "ipAddress": "192.0.2.31",
+      "status": "active",
+      "acquiredAt": "2023-09-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1021"
+      ]
+    },
+    {
+      "id": "ACT-022",
+      "inventoryCode": "CH-2026-0022",
+      "type": "Ordenador",
+      "brand": "Dell",
+      "model": "Modelo Demo 22",
+      "serialNumber": "DEMO-SN-00022",
+      "processor": "Procesador Demo i7",
+      "ramGb": 8,
+      "storageGb": 256,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-022",
+      "employeeId": "TRB-022",
+      "departmentId": "DEP-ADM",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2024-10-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1022"
+      ]
+    },
+    {
+      "id": "ACT-023",
+      "inventoryCode": "CH-2026-0023",
+      "type": "Portátil",
+      "brand": "HP",
+      "model": "Modelo Demo 23",
+      "serialNumber": "DEMO-SN-00023",
+      "processor": "Procesador Demo i5",
+      "ramGb": 16,
+      "storageGb": 512,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-023",
+      "employeeId": "TRB-023",
+      "departmentId": "DEP-FIN",
+      "ipAddress": "192.0.2.33",
+      "status": "active",
+      "acquiredAt": "2025-11-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1023"
+      ]
+    },
+    {
+      "id": "ACT-024",
+      "inventoryCode": "CH-2026-0024",
+      "type": "Monitor",
+      "brand": "Acer",
+      "model": "Modelo Demo 24",
+      "serialNumber": "DEMO-SN-00024",
+      "processor": "Procesador Demo i5",
+      "ramGb": 32,
+      "storageGb": 1024,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-024",
+      "employeeId": "TRB-024",
+      "departmentId": "DEP-DIR",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2026-12-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1024"
+      ]
+    },
+    {
+      "id": "ACT-025",
+      "inventoryCode": "CH-2026-0025",
+      "type": "Impresora",
+      "brand": "Microsoft",
+      "model": "Modelo Demo 25",
+      "serialNumber": "DEMO-SN-00025",
+      "processor": "Procesador Demo i7",
+      "ramGb": 8,
+      "storageGb": 256,
+      "operatingSystem": "Windows 11 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-025",
+      "employeeId": "TRB-025",
+      "departmentId": "DEP-RH",
+      "ipAddress": "192.0.2.35",
+      "status": "active",
+      "acquiredAt": "2023-01-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1025"
+      ]
+    },
+    {
+      "id": "ACT-026",
+      "inventoryCode": "CH-2026-0026",
+      "type": "Servidor",
+      "brand": "Lenovo",
+      "model": "Modelo Demo 26",
+      "serialNumber": "DEMO-SN-00026",
+      "processor": "Procesador Demo i5",
+      "ramGb": 16,
+      "storageGb": 512,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-026",
+      "employeeId": "TRB-026",
+      "departmentId": "DEP-COM",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2024-02-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1026"
+      ]
+    },
+    {
+      "id": "ACT-027",
+      "inventoryCode": "CH-2026-0027",
+      "type": "Dispositivo de red",
+      "brand": "Dell",
+      "model": "Modelo Demo 27",
+      "serialNumber": "DEMO-SN-00027",
+      "processor": "Procesador Demo i5",
+      "ramGb": 32,
+      "storageGb": 1024,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-027",
+      "employeeId": "TRB-027",
+      "departmentId": "DEP-MKT",
+      "ipAddress": "192.0.2.37",
+      "status": "active",
+      "acquiredAt": "2025-03-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1027"
+      ]
+    },
+    {
+      "id": "ACT-028",
+      "inventoryCode": "CH-2026-0028",
+      "type": "Periférico",
+      "brand": "HP",
+      "model": "Modelo Demo 28",
+      "serialNumber": "DEMO-SN-00028",
+      "processor": "Procesador Demo i7",
+      "ramGb": 8,
+      "storageGb": 256,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-028",
+      "employeeId": "TRB-028",
+      "departmentId": "DEP-IT",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2026-04-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1028"
+      ]
+    },
+    {
+      "id": "ACT-029",
+      "inventoryCode": "CH-2026-0029",
+      "type": "Ordenador",
+      "brand": "Acer",
+      "model": "Modelo Demo 29",
+      "serialNumber": "DEMO-SN-00029",
+      "processor": "Procesador Demo i5",
+      "ramGb": 16,
+      "storageGb": 512,
+      "operatingSystem": "Windows 11 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-029",
+      "employeeId": "TRB-029",
+      "departmentId": "DEP-ADM",
+      "ipAddress": "192.0.2.39",
+      "status": "active",
+      "acquiredAt": "2023-05-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1029"
+      ]
+    },
+    {
+      "id": "ACT-030",
+      "inventoryCode": "CH-2026-0030",
+      "type": "Portátil",
+      "brand": "Microsoft",
+      "model": "Modelo Demo 30",
+      "serialNumber": "DEMO-SN-00030",
+      "processor": "Procesador Demo i5",
+      "ramGb": 32,
+      "storageGb": 1024,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-030",
+      "employeeId": "TRB-030",
+      "departmentId": "DEP-FIN",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2024-06-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1030"
+      ]
+    },
+    {
+      "id": "ACT-031",
+      "inventoryCode": "CH-2026-0031",
+      "type": "Monitor",
+      "brand": "Lenovo",
+      "model": "Modelo Demo 31",
+      "serialNumber": "DEMO-SN-00031",
+      "processor": "Procesador Demo i7",
+      "ramGb": 8,
+      "storageGb": 256,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-001",
+      "employeeId": "TRB-001",
+      "departmentId": "DEP-ADM",
+      "ipAddress": "192.0.2.41",
+      "status": "maintenance",
+      "acquiredAt": "2025-07-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1031"
+      ]
+    },
+    {
+      "id": "ACT-032",
+      "inventoryCode": "CH-2026-0032",
+      "type": "Impresora",
+      "brand": "Dell",
+      "model": "Modelo Demo 32",
+      "serialNumber": "DEMO-SN-00032",
+      "processor": "Procesador Demo i5",
+      "ramGb": 16,
+      "storageGb": 512,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-002",
+      "employeeId": "TRB-002",
+      "departmentId": "DEP-FIN",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2026-08-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1032"
+      ]
+    },
+    {
+      "id": "ACT-033",
+      "inventoryCode": "CH-2026-0033",
+      "type": "Servidor",
+      "brand": "HP",
+      "model": "Modelo Demo 33",
+      "serialNumber": "DEMO-SN-00033",
+      "processor": "Procesador Demo i5",
+      "ramGb": 32,
+      "storageGb": 1024,
+      "operatingSystem": "Windows 11 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-003",
+      "employeeId": "TRB-003",
+      "departmentId": "DEP-DIR",
+      "ipAddress": "192.0.2.43",
+      "status": "active",
+      "acquiredAt": "2023-09-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1033"
+      ]
+    },
+    {
+      "id": "ACT-034",
+      "inventoryCode": "CH-2026-0034",
+      "type": "Dispositivo de red",
+      "brand": "Acer",
+      "model": "Modelo Demo 34",
+      "serialNumber": "DEMO-SN-00034",
+      "processor": "Procesador Demo i7",
+      "ramGb": 8,
+      "storageGb": 256,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-004",
+      "employeeId": "TRB-004",
+      "departmentId": "DEP-RH",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2024-10-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1034"
+      ]
+    },
+    {
+      "id": "ACT-035",
+      "inventoryCode": "CH-2026-0035",
+      "type": "Periférico",
+      "brand": "Microsoft",
+      "model": "Modelo Demo 35",
+      "serialNumber": "DEMO-SN-00035",
+      "processor": "Procesador Demo i5",
+      "ramGb": 16,
+      "storageGb": 512,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-005",
+      "employeeId": "TRB-005",
+      "departmentId": "DEP-COM",
+      "ipAddress": "192.0.2.45",
+      "status": "active",
+      "acquiredAt": "2025-11-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1035"
+      ]
+    },
+    {
+      "id": "ACT-036",
+      "inventoryCode": "CH-2026-0036",
+      "type": "Ordenador",
+      "brand": "Lenovo",
+      "model": "Modelo Demo 36",
+      "serialNumber": "DEMO-SN-00036",
+      "processor": "Procesador Demo i5",
+      "ramGb": 32,
+      "storageGb": 1024,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-006",
+      "employeeId": "TRB-006",
+      "departmentId": "DEP-MKT",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2026-12-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1036"
+      ]
+    },
+    {
+      "id": "ACT-037",
+      "inventoryCode": "CH-2026-0037",
+      "type": "Portátil",
+      "brand": "Dell",
+      "model": "Modelo Demo 37",
+      "serialNumber": "DEMO-SN-00037",
+      "processor": "Procesador Demo i7",
+      "ramGb": 8,
+      "storageGb": 256,
+      "operatingSystem": "Windows 11 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-007",
+      "employeeId": "TRB-007",
+      "departmentId": "DEP-IT",
+      "ipAddress": "192.0.2.47",
+      "status": "active",
+      "acquiredAt": "2023-01-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1037"
+      ]
+    },
+    {
+      "id": "ACT-038",
+      "inventoryCode": "CH-2026-0038",
+      "type": "Monitor",
+      "brand": "HP",
+      "model": "Modelo Demo 38",
+      "serialNumber": "DEMO-SN-00038",
+      "processor": "Procesador Demo i5",
+      "ramGb": 16,
+      "storageGb": 512,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-008",
+      "employeeId": "TRB-008",
+      "departmentId": "DEP-ADM",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2024-02-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1038"
+      ]
+    },
+    {
+      "id": "ACT-039",
+      "inventoryCode": "CH-2026-0039",
+      "type": "Impresora",
+      "brand": "Acer",
+      "model": "Modelo Demo 39",
+      "serialNumber": "DEMO-SN-00039",
+      "processor": "Procesador Demo i5",
+      "ramGb": 32,
+      "storageGb": 1024,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-009",
+      "employeeId": "TRB-009",
+      "departmentId": "DEP-FIN",
+      "ipAddress": "192.0.2.49",
+      "status": "active",
+      "acquiredAt": "2025-03-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1039"
+      ]
+    },
+    {
+      "id": "ACT-040",
+      "inventoryCode": "CH-2026-0040",
+      "type": "Servidor",
+      "brand": "Microsoft",
+      "model": "Modelo Demo 40",
+      "serialNumber": "DEMO-SN-00040",
+      "processor": "Procesador Demo i7",
+      "ramGb": 8,
+      "storageGb": 256,
+      "operatingSystem": "Windows 10 Pro",
+      "installedSoftware": [
+        "Microsoft 365",
+        "Defender",
+        "Navegador corporativo"
+      ],
+      "assignedWorkerId": "TRB-010",
+      "employeeId": "TRB-010",
+      "departmentId": "DEP-DIR",
+      "ipAddress": null,
+      "status": "active",
+      "acquiredAt": "2026-04-01T00:00:00Z",
+      "incidentIds": [
+        "INC-1040"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "id": "ART-001",
+      "title": "Revisar el encendido de un ordenador",
+      "description": "Guía ficticia de demostración: Revisar el encendido de un ordenador.",
+      "categoryId": "hardware",
+      "category": "Hardware",
+      "causes": [
+        "Configuración incorrecta",
+        "Interrupción temporal",
+        "Permisos pendientes"
+      ],
+      "steps": [
+        "Confirma el síntoma y a quién afecta.",
+        "Revisa conexiones y estado del servicio.",
+        "Aplica el diagnóstico indicado.",
+        "Documenta el resultado o escala el caso."
+      ],
+      "commands": [],
+      "solution": "Si persiste, registra una incidencia e incluye los pasos realizados.",
+      "authorId": "USR-TECH-01",
+      "updatedAt": "2026-12-17T09:26:13.032Z",
+      "published": true
+    },
+    {
+      "id": "ART-002",
+      "title": "Conectar y calibrar un monitor",
+      "description": "Guía ficticia de demostración: Conectar y calibrar un monitor.",
+      "categoryId": "hardware",
+      "category": "Hardware",
+      "causes": [
+        "Configuración incorrecta",
+        "Interrupción temporal",
+        "Permisos pendientes"
+      ],
+      "steps": [
+        "Confirma el síntoma y a quién afecta.",
+        "Revisa conexiones y estado del servicio.",
+        "Aplica el diagnóstico indicado.",
+        "Documenta el resultado o escala el caso."
+      ],
+      "commands": [],
+      "solution": "Si persiste, registra una incidencia e incluye los pasos realizados.",
+      "authorId": "USR-TECH-02",
+      "updatedAt": "2026-12-16T09:26:13.032Z",
+      "published": true
+    },
+    {
+      "id": "ART-003",
+      "title": "Diagnóstico inicial de impresoras",
+      "description": "Guía ficticia de demostración: Diagnóstico inicial de impresoras.",
+      "categoryId": "hardware",
+      "category": "Hardware",
+      "causes": [
+        "Configuración incorrecta",
+        "Interrupción temporal",
+        "Permisos pendientes"
+      ],
+      "steps": [
+        "Confirma el síntoma y a quién afecta.",
+        "Revisa conexiones y estado del servicio.",
+        "Aplica el diagnóstico indicado.",
+        "Documenta el resultado o escala el caso."
+      ],
+      "commands": [],
+      "solution": "Si persiste, registra una incidencia e incluye los pasos realizados.",
+      "authorId": "USR-TECH-03",
+      "updatedAt": "2026-12-15T09:26:13.032Z",
+      "published": true
+    },
+    {
+      "id": "ART-004",
+      "title": "Reparar Windows Update",
+      "description": "Guía ficticia de demostración: Reparar Windows Update.",
+      "categoryId": "windows",
+      "category": "Windows",
+      "causes": [
+        "Configuración incorrecta",
+        "Interrupción temporal",
+        "Permisos pendientes"
+      ],
+      "steps": [
+        "Confirma el síntoma y a quién afecta.",
+        "Revisa conexiones y estado del servicio.",
+        "Aplica el diagnóstico indicado.",
+        "Documenta el resultado o escala el caso."
+      ],
+      "commands": [],
+      "solution": "Si persiste, registra una incidencia e incluye los pasos realizados.",
+      "authorId": "USR-TECH-04",
+      "updatedAt": "2026-12-14T09:26:13.032Z",
+      "published": true
+    },
+    {
+      "id": "ART-005",
+      "title": "Iniciar Windows en modo seguro",
+      "description": "Guía ficticia de demostración: Iniciar Windows en modo seguro.",
+      "categoryId": "windows",
+      "category": "Windows",
+      "causes": [
+        "Configuración incorrecta",
+        "Interrupción temporal",
+        "Permisos pendientes"
+      ],
+      "steps": [
+        "Confirma el síntoma y a quién afecta.",
+        "Revisa conexiones y estado del servicio.",
+        "Aplica el diagnóstico indicado.",
+        "Documenta el resultado o escala el caso."
+      ],
+      "commands": [],
+      "solution": "Si persiste, registra una incidencia e incluye los pasos realizados.",
+      "authorId": "USR-TECH-05",
+      "updatedAt": "2026-12-13T09:26:13.032Z",
+      "published": true
+    },
+    {
+      "id": "ART-006",
+      "title": "Resolver errores de inicio de aplicaciones",
+      "description": "Guía ficticia de demostración: Resolver errores de inicio de aplicaciones.",
+      "categoryId": "software",
+      "category": "Software",
+      "causes": [
+        "Configuración incorrecta",
+        "Interrupción temporal",
+        "Permisos pendientes"
+      ],
+      "steps": [
+        "Confirma el síntoma y a quién afecta.",
+        "Revisa conexiones y estado del servicio.",
+        "Aplica el diagnóstico indicado.",
+        "Documenta el resultado o escala el caso."
+      ],
+      "commands": [],
+      "solution": "Si persiste, registra una incidencia e incluye los pasos realizados.",
+      "authorId": "USR-TECH-06",
+      "updatedAt": "2026-12-12T09:26:13.032Z",
+      "published": true
+    },
+    {
+      "id": "ART-007",
+      "title": "Instalar software autorizado",
+      "description": "Guía ficticia de demostración: Instalar software autorizado.",
+      "categoryId": "software",
+      "category": "Software",
+      "causes": [
+        "Configuración incorrecta",
+        "Interrupción temporal",
+        "Permisos pendientes"
+      ],
+      "steps": [
+        "Confirma el síntoma y a quién afecta.",
+        "Revisa conexiones y estado del servicio.",
+        "Aplica el diagnóstico indicado.",
+        "Documenta el resultado o escala el caso."
+      ],
+      "commands": [],
+      "solution": "Si persiste, registra una incidencia e incluye los pasos realizados.",
+      "authorId": "USR-TECH-01",
+      "updatedAt": "2026-12-11T09:26:13.032Z",
+      "published": true
+    },
+    {
+      "id": "ART-008",
+      "title": "Diagnóstico de conectividad de red",
+      "description": "Guía ficticia de demostración: Diagnóstico de conectividad de red.",
+      "categoryId": "networks",
+      "category": "Redes",
+      "causes": [
+        "Configuración incorrecta",
+        "Interrupción temporal",
+        "Permisos pendientes"
+      ],
+      "steps": [
+        "Confirma el síntoma y a quién afecta.",
+        "Revisa conexiones y estado del servicio.",
+        "Aplica el diagnóstico indicado.",
+        "Documenta el resultado o escala el caso."
+      ],
+      "commands": [],
+      "solution": "Si persiste, registra una incidencia e incluye los pasos realizados.",
+      "authorId": "USR-TECH-02",
+      "updatedAt": "2026-12-10T09:26:13.032Z",
+      "published": true
+    },
+    {
+      "id": "ART-009",
+      "title": "Solucionar una conexión VPN",
+      "description": "Guía ficticia de demostración: Solucionar una conexión VPN.",
+      "categoryId": "networks",
+      "category": "Redes",
+      "causes": [
+        "Configuración incorrecta",
+        "Interrupción temporal",
+        "Permisos pendientes"
+      ],
+      "steps": [
+        "Confirma el síntoma y a quién afecta.",
+        "Revisa conexiones y estado del servicio.",
+        "Aplica el diagnóstico indicado.",
+        "Documenta el resultado o escala el caso."
+      ],
+      "commands": [],
+      "solution": "Si persiste, registra una incidencia e incluye los pasos realizados.",
+      "authorId": "USR-TECH-03",
+      "updatedAt": "2026-12-09T09:26:13.032Z",
+      "published": true
+    },
+    {
+      "id": "ART-010",
+      "title": "Comandos básicos de diagnóstico CMD",
+      "description": "Guía ficticia de demostración: Comandos básicos de diagnóstico CMD.",
+      "categoryId": "cmd",
+      "category": "CMD",
+      "causes": [
+        "Configuración incorrecta",
+        "Interrupción temporal",
+        "Permisos pendientes"
+      ],
+      "steps": [
+        "Confirma el síntoma y a quién afecta.",
+        "Revisa conexiones y estado del servicio.",
+        "Aplica el diagnóstico indicado.",
+        "Documenta el resultado o escala el caso."
+      ],
+      "commands": [
+        "ipconfig /all",
+        "ping 127.0.0.1"
+      ],
+      "solution": "Si persiste, registra una incidencia e incluye los pasos realizados.",
+      "authorId": "USR-TECH-04",
+      "updatedAt": "2026-12-08T09:26:13.032Z",
+      "published": true
+    },
+    {
+      "id": "ART-011",
+      "title": "Consultar servicios con PowerShell",
+      "description": "Guía ficticia de demostración: Consultar servicios con PowerShell.",
+      "categoryId": "powershell",
+      "category": "PowerShell",
+      "causes": [
+        "Configuración incorrecta",
+        "Interrupción temporal",
+        "Permisos pendientes"
+      ],
+      "steps": [
+        "Confirma el síntoma y a quién afecta.",
+        "Revisa conexiones y estado del servicio.",
+        "Aplica el diagnóstico indicado.",
+        "Documenta el resultado o escala el caso."
+      ],
+      "commands": [
+        "Get-Service",
+        "Get-ComputerInfo"
+      ],
+      "solution": "Si persiste, registra una incidencia e incluye los pasos realizados.",
+      "authorId": "USR-TECH-05",
+      "updatedAt": "2026-12-07T09:26:13.032Z",
+      "published": true
+    },
+    {
+      "id": "ART-012",
+      "title": "Restablecer contraseña de dominio",
+      "description": "Guía ficticia de demostración: Restablecer contraseña de dominio.",
+      "categoryId": "active-directory",
+      "category": "Active Directory",
+      "causes": [
+        "Configuración incorrecta",
+        "Interrupción temporal",
+        "Permisos pendientes"
+      ],
+      "steps": [
+        "Confirma el síntoma y a quién afecta.",
+        "Revisa conexiones y estado del servicio.",
+        "Aplica el diagnóstico indicado.",
+        "Documenta el resultado o escala el caso."
+      ],
+      "commands": [],
+      "solution": "Si persiste, registra una incidencia e incluye los pasos realizados.",
+      "authorId": "USR-TECH-06",
+      "updatedAt": "2026-12-06T09:26:13.032Z",
+      "published": true
+    },
+    {
+      "id": "ART-013",
+      "title": "Revisar pertenencia a grupos",
+      "description": "Guía ficticia de demostración: Revisar pertenencia a grupos.",
+      "categoryId": "active-directory",
+      "category": "Active Directory",
+      "causes": [
+        "Configuración incorrecta",
+        "Interrupción temporal",
+        "Permisos pendientes"
+      ],
+      "steps": [
+        "Confirma el síntoma y a quién afecta.",
+        "Revisa conexiones y estado del servicio.",
+        "Aplica el diagnóstico indicado.",
+        "Documenta el resultado o escala el caso."
+      ],
+      "commands": [],
+      "solution": "Si persiste, registra una incidencia e incluye los pasos realizados.",
+      "authorId": "USR-TECH-01",
+      "updatedAt": "2026-12-05T09:26:13.032Z",
+      "published": true
+    },
+    {
+      "id": "ART-014",
+      "title": "Resolver problemas de inicio en Microsoft 365",
+      "description": "Guía ficticia de demostración: Resolver problemas de inicio en Microsoft 365.",
+      "categoryId": "m365",
+      "category": "Microsoft 365",
+      "causes": [
+        "Configuración incorrecta",
+        "Interrupción temporal",
+        "Permisos pendientes"
+      ],
+      "steps": [
+        "Confirma el síntoma y a quién afecta.",
+        "Revisa conexiones y estado del servicio.",
+        "Aplica el diagnóstico indicado.",
+        "Documenta el resultado o escala el caso."
+      ],
+      "commands": [],
+      "solution": "Si persiste, registra una incidencia e incluye los pasos realizados.",
+      "authorId": "USR-TECH-02",
+      "updatedAt": "2026-12-04T09:26:13.032Z",
+      "published": true
+    },
+    {
+      "id": "ART-015",
+      "title": "Identificar un correo sospechoso",
+      "description": "Guía ficticia de demostración: Identificar un correo sospechoso.",
+      "categoryId": "cybersecurity",
+      "category": "Ciberseguridad",
+      "causes": [
+        "Configuración incorrecta",
+        "Interrupción temporal",
+        "Permisos pendientes"
+      ],
+      "steps": [
+        "Confirma el síntoma y a quién afecta.",
+        "Revisa conexiones y estado del servicio.",
+        "Aplica el diagnóstico indicado.",
+        "Documenta el resultado o escala el caso."
+      ],
+      "commands": [],
+      "solution": "Si persiste, registra una incidencia e incluye los pasos realizados.",
+      "authorId": "USR-TECH-03",
+      "updatedAt": "2026-12-03T09:26:13.032Z",
+      "published": true
+    }
+  ],
+  "notifications": [
+    {
+      "id": "NOT-001",
+      "type": "new-incident",
+      "incidentId": "INC-1001",
+      "recipientId": "USR-TECH-01",
+      "title": "Actualización de incidencia INC-1001",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-12-15T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-002",
+      "type": "assignment",
+      "incidentId": "INC-1002",
+      "recipientId": "USR-TECH-02",
+      "title": "Actualización de incidencia INC-1002",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-12-14T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-003",
+      "type": "status-change",
+      "incidentId": "INC-1003",
+      "recipientId": "USR-TECH-03",
+      "title": "Actualización de incidencia INC-1003",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-12-13T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-004",
+      "type": "sla-warning",
+      "incidentId": "INC-1004",
+      "recipientId": "USR-TECH-04",
+      "title": "Actualización de incidencia INC-1004",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-12-12T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-005",
+      "type": "resolution",
+      "incidentId": "INC-1005",
+      "recipientId": "USR-TECH-05",
+      "title": "Actualización de incidencia INC-1005",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-12-11T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-006",
+      "type": "new-incident",
+      "incidentId": "INC-1006",
+      "recipientId": "USR-TECH-06",
+      "title": "Actualización de incidencia INC-1006",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-12-10T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-007",
+      "type": "assignment",
+      "incidentId": "INC-1007",
+      "recipientId": "USR-TECH-01",
+      "title": "Actualización de incidencia INC-1007",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-12-09T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-008",
+      "type": "status-change",
+      "incidentId": "INC-1008",
+      "recipientId": "USR-TECH-02",
+      "title": "Actualización de incidencia INC-1008",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-12-08T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-009",
+      "type": "sla-warning",
+      "incidentId": "INC-1009",
+      "recipientId": "USR-TECH-03",
+      "title": "Actualización de incidencia INC-1009",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-12-07T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-010",
+      "type": "resolution",
+      "incidentId": "INC-1010",
+      "recipientId": "USR-TECH-04",
+      "title": "Actualización de incidencia INC-1010",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-12-06T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-011",
+      "type": "new-incident",
+      "incidentId": "INC-1011",
+      "recipientId": "USR-TECH-05",
+      "title": "Actualización de incidencia INC-1011",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-12-05T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-012",
+      "type": "assignment",
+      "incidentId": "INC-1012",
+      "recipientId": "USR-TECH-06",
+      "title": "Actualización de incidencia INC-1012",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-12-04T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-013",
+      "type": "status-change",
+      "incidentId": "INC-1013",
+      "recipientId": "USR-TECH-01",
+      "title": "Actualización de incidencia INC-1013",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-12-03T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-014",
+      "type": "sla-warning",
+      "incidentId": "INC-1014",
+      "recipientId": "USR-TECH-02",
+      "title": "Actualización de incidencia INC-1014",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-12-02T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-015",
+      "type": "resolution",
+      "incidentId": "INC-1015",
+      "recipientId": "USR-TECH-03",
+      "title": "Actualización de incidencia INC-1015",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-12-01T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-016",
+      "type": "new-incident",
+      "incidentId": "INC-1016",
+      "recipientId": "USR-TECH-04",
+      "title": "Actualización de incidencia INC-1016",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-11-30T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-017",
+      "type": "assignment",
+      "incidentId": "INC-1017",
+      "recipientId": "USR-TECH-05",
+      "title": "Actualización de incidencia INC-1017",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-11-29T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-018",
+      "type": "status-change",
+      "incidentId": "INC-1018",
+      "recipientId": "USR-TECH-06",
+      "title": "Actualización de incidencia INC-1018",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-11-28T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-019",
+      "type": "sla-warning",
+      "incidentId": "INC-1019",
+      "recipientId": "USR-TECH-01",
+      "title": "Actualización de incidencia INC-1019",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-11-27T09:26:13.032Z",
+      "readAt": null
+    },
+    {
+      "id": "NOT-020",
+      "type": "resolution",
+      "incidentId": "INC-1020",
+      "recipientId": "USR-TECH-02",
+      "title": "Actualización de incidencia INC-1020",
+      "message": "Aviso ficticio del entorno de demostración.",
+      "createdAt": "2026-11-26T09:26:13.032Z",
+      "readAt": null
+    }
+  ],
+  "sla": [
+    {
+      "id": "SLA-CRITICAL",
+      "priorityId": "critical",
+      "responseHours": 1,
+      "resolutionHours": 4
+    },
+    {
+      "id": "SLA-HIGH",
+      "priorityId": "high",
+      "responseHours": 4,
+      "resolutionHours": 8
+    },
+    {
+      "id": "SLA-MEDIUM",
+      "priorityId": "medium",
+      "responseHours": 8,
+      "resolutionHours": 24
+    },
+    {
+      "id": "SLA-LOW",
+      "priorityId": "low",
+      "responseHours": 24,
+      "resolutionHours": 72
+    }
+  ],
+  "automationRuns": [],
+  "ratings": [],
+  "auditLog": []
+}

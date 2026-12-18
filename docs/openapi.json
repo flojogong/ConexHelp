@@ -1,0 +1,1761 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "CONEX HELP API",
+    "version": "1.0.0",
+    "description": "API REST didáctica para gestión de soporte TIC. El entorno demo conserva sus cambios localmente en un archivo JSON; Make está desactivado por defecto."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Servidor local"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Autenticación"
+    },
+    {
+      "name": "Incidencias"
+    },
+    {
+      "name": "Trabajadores"
+    },
+    {
+      "name": "Departamentos"
+    },
+    {
+      "name": "Técnicos"
+    },
+    {
+      "name": "Activos"
+    },
+    {
+      "name": "Conocimiento"
+    },
+    {
+      "name": "Notificaciones"
+    },
+    {
+      "name": "Estadísticas"
+    },
+    {
+      "name": "Automatizaciones"
+    },
+    {
+      "name": "Demostración"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Token de acceso devuelto por POST /api/auth/login."
+      },
+      "makeSecret": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Make-Secret"
+      }
+    },
+    "parameters": {
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "description": "Clave única para reintentar una operación sin duplicarla."
+      }
+    },
+    "schemas": {
+      "Login": {
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "format": "password"
+          }
+        }
+      },
+      "IncidentCreate": {
+        "type": "object",
+        "required": [
+          "departamento",
+          "canal",
+          "categoria",
+          "prioridad",
+          "nivel",
+          "descripcion"
+        ],
+        "properties": {
+          "departamento": {
+            "type": "string",
+            "example": "DEP-IT"
+          },
+          "canal": {
+            "type": "string",
+            "enum": [
+              "email",
+              "whatsapp",
+              "web",
+              "phone"
+            ]
+          },
+          "categoria": {
+            "type": "string",
+            "example": "hardware"
+          },
+          "prioridad": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "nivel": {
+            "type": "string",
+            "enum": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          "asunto": {
+            "type": "string",
+            "maxLength": 180
+          },
+          "descripcion": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "activoId": {
+            "type": "string"
+          },
+          "tecnico": {
+            "type": "string"
+          }
+        }
+      },
+      "IncidentUpdate": {
+        "type": "object",
+        "properties": {
+          "statusId": {
+            "type": "string",
+            "enum": [
+              "new",
+              "in-progress",
+              "waiting-user",
+              "resolved",
+              "closed"
+            ]
+          },
+          "priorityId": {
+            "type": "string"
+          },
+          "categoryId": {
+            "type": "string"
+          },
+          "supportLevelId": {
+            "type": "string"
+          }
+        }
+      },
+      "WorkerCreate": {
+        "type": "object",
+        "required": [
+          "givenName",
+          "surname",
+          "email",
+          "password",
+          "role",
+          "departmentId"
+        ],
+        "properties": {
+          "givenName": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "surname": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 12
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "employee",
+              "technician",
+              "supportManager",
+              "administrator"
+            ]
+          },
+          "departmentId": {
+            "type": "string"
+          },
+          "jobTitle": {
+            "type": "string"
+          },
+          "supportLevelId": {
+            "type": "string"
+          },
+          "specialtyIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "schedule": {
+            "type": "string"
+          },
+          "maxConcurrentTickets": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "DepartmentCreate": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100
+          }
+        }
+      },
+      "AssetCreate": {
+        "type": "object",
+        "required": [
+          "inventoryCode",
+          "type",
+          "model",
+          "departmentId"
+        ],
+        "properties": {
+          "inventoryCode": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "brand": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "serialNumber": {
+            "type": "string"
+          },
+          "processor": {
+            "type": "string"
+          },
+          "ramGb": {
+            "type": "integer"
+          },
+          "storageGb": {
+            "type": "integer"
+          },
+          "operatingSystem": {
+            "type": "string"
+          },
+          "installedSoftware": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assignedWorkerId": {
+            "type": "string"
+          },
+          "departmentId": {
+            "type": "string"
+          },
+          "ipAddress": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "acquiredAt": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "ArticleCreate": {
+        "type": "object",
+        "required": [
+          "title",
+          "description",
+          "categoryId"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "categoryId": {
+            "type": "string"
+          },
+          "causes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "commands": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "solution": {
+            "type": "string"
+          },
+          "published": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Assignment": {
+        "type": "object",
+        "required": [
+          "tecnicoId"
+        ],
+        "properties": {
+          "tecnicoId": {
+            "type": "string",
+            "example": "TEC-001"
+          }
+        }
+      },
+      "Resolution": {
+        "type": "object",
+        "required": [
+          "resolution"
+        ],
+        "properties": {
+          "resolution": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        }
+      },
+      "Escalation": {
+        "type": "object",
+        "required": [
+          "nivel"
+        ],
+        "properties": {
+          "nivel": {
+            "type": "string",
+            "enum": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          }
+        }
+      },
+      "Rating": {
+        "type": "object",
+        "required": [
+          "score"
+        ],
+        "properties": {
+          "score": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "comment": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        }
+      },
+      "Comment": {
+        "type": "object",
+        "required": [
+          "texto"
+        ],
+        "properties": {
+          "texto": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        }
+      },
+      "MakeResult": {
+        "type": "object",
+        "required": [
+          "eventId",
+          "eventType"
+        ],
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "eventType": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "incidentId": {
+            "type": "string"
+          },
+          "statusId": {
+            "type": "string"
+          }
+        }
+      },
+      "DemoReset": {
+        "type": "object",
+        "required": [
+          "confirmacion"
+        ],
+        "properties": {
+          "confirmacion": {
+            "type": "string",
+            "enum": [
+              "RESTAURAR DEMO"
+            ]
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "Token ausente o inválido.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "El rol no tiene permiso.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "BadRequest": {
+        "description": "Solicitud inválida.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/estado": {
+      "get": {
+        "tags": [
+          "Autenticación"
+        ],
+        "summary": "Comprobar el estado del servidor",
+        "description": "Operación con autorización y validación de datos.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "Autenticación"
+        ],
+        "summary": "Iniciar sesión",
+        "description": "Operación con autorización y validación de datos.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "Autenticación"
+        ],
+        "summary": "Consultar el usuario de la sesión",
+        "description": "Operación con autorización y validación de datos.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/api/incidencias": {
+      "get": {
+        "tags": [
+          "Incidencias"
+        ],
+        "summary": "Consultar incidencias visibles para el perfil",
+        "description": "Operación con autorización y validación de datos.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Incidencias"
+        ],
+        "summary": "Registrar una incidencia",
+        "description": "Operación con autorización y validación de datos. Roles: employee, supportManager, administrator.",
+        "responses": {
+          "201": {
+            "description": "Recurso creado."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncidentCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/incidencias/{id}": {
+      "get": {
+        "tags": [
+          "Incidencias"
+        ],
+        "summary": "Consultar detalle",
+        "description": "Operación con autorización y validación de datos.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/incidencias/{id}/historial": {
+      "get": {
+        "tags": [
+          "Incidencias"
+        ],
+        "summary": "Consultar comentarios e historial",
+        "description": "Operación con autorización y validación de datos.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/incidencias/{id}/clasificacion": {
+      "patch": {
+        "tags": [
+          "Incidencias"
+        ],
+        "summary": "Actualizar categoría, prioridad o nivel",
+        "description": "Operación con autorización y validación de datos. Roles: technician, supportManager, administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncidentUpdate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/incidencias/{id}/estado": {
+      "patch": {
+        "tags": [
+          "Incidencias"
+        ],
+        "summary": "Actualizar el estado",
+        "description": "Operación con autorización y validación de datos. Roles: technician, supportManager, administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncidentUpdate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/incidencias/{id}/resolucion": {
+      "patch": {
+        "tags": [
+          "Incidencias"
+        ],
+        "summary": "Documentar solución y resolver",
+        "description": "Operación con autorización y validación de datos. Roles: technician, supportManager, administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Resolution"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/incidencias/{id}/confirmacion": {
+      "post": {
+        "tags": [
+          "Incidencias"
+        ],
+        "summary": "Confirmar solución y cerrar",
+        "description": "Operación con autorización y validación de datos. Roles: employee.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Comment"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/incidencias/{id}/asignacion": {
+      "post": {
+        "tags": [
+          "Incidencias"
+        ],
+        "summary": "Asignar o reasignar técnico",
+        "description": "Operación con autorización y validación de datos. Roles: supportManager, administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Assignment"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/incidencias/{id}/tomar": {
+      "post": {
+        "tags": [
+          "Incidencias"
+        ],
+        "summary": "Tomar una incidencia abierta sin asignar",
+        "description": "El técnico activo se asigna el caso si sigue disponible y dentro de su capacidad. Roles: technician.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/incidencias/{id}/escalado": {
+      "post": {
+        "tags": [
+          "Incidencias"
+        ],
+        "summary": "Escalar de nivel",
+        "description": "Operación con autorización y validación de datos. Roles: technician, supportManager, administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Escalation"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/incidencias/{id}/comentarios": {
+      "post": {
+        "tags": [
+          "Incidencias"
+        ],
+        "summary": "Añadir comentario",
+        "description": "Operación con autorización y validación de datos.",
+        "responses": {
+          "201": {
+            "description": "Recurso creado."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Comment"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/incidencias/{id}/valoraciones": {
+      "post": {
+        "tags": [
+          "Incidencias"
+        ],
+        "summary": "Valorar una incidencia resuelta",
+        "description": "Operación con autorización y validación de datos. Roles: employee.",
+        "responses": {
+          "201": {
+            "description": "Recurso creado."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/tecnicos/disponibles": {
+      "get": {
+        "tags": [
+          "Técnicos"
+        ],
+        "summary": "Consultar técnicos disponibles",
+        "description": "Operación con autorización y validación de datos. Roles: supportManager, administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/api/catalogos": {
+      "get": {
+        "tags": [
+          "Departamentos"
+        ],
+        "summary": "Consultar catálogos de formulario",
+        "description": "Operación con autorización y validación de datos.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/api/tecnicos/carga": {
+      "get": {
+        "tags": [
+          "Técnicos"
+        ],
+        "summary": "Consultar carga de trabajo",
+        "description": "Operación con autorización y validación de datos. Roles: supportManager, administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/api/trabajadores": {
+      "get": {
+        "tags": [
+          "Trabajadores"
+        ],
+        "summary": "Buscar trabajadores",
+        "description": "Operación con autorización y validación de datos. Roles: supportManager, administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Trabajadores"
+        ],
+        "summary": "Crear trabajador y cuenta",
+        "description": "Operación con autorización y validación de datos. Roles: administrator.",
+        "responses": {
+          "201": {
+            "description": "Recurso creado."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkerCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trabajadores/{id}": {
+      "patch": {
+        "tags": [
+          "Trabajadores"
+        ],
+        "summary": "Modificar trabajador",
+        "description": "Operación con autorización y validación de datos. Roles: administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Trabajadores"
+        ],
+        "summary": "Desactivar trabajador",
+        "description": "Operación con autorización y validación de datos. Roles: administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/trabajadores/{id}/certificaciones": {
+      "get": {
+        "tags": [
+          "Trabajadores"
+        ],
+        "summary": "Consultar certificaciones",
+        "description": "Operación con autorización y validación de datos. Roles: supportManager, administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Trabajadores"
+        ],
+        "summary": "Registrar certificación",
+        "description": "Operación con autorización y validación de datos. Roles: administrator.",
+        "responses": {
+          "201": {
+            "description": "Recurso creado."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/departamentos": {
+      "get": {
+        "tags": [
+          "Departamentos"
+        ],
+        "summary": "Listar departamentos",
+        "description": "Operación con autorización y validación de datos.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Departamentos"
+        ],
+        "summary": "Crear departamento",
+        "description": "Operación con autorización y validación de datos. Roles: administrator.",
+        "responses": {
+          "201": {
+            "description": "Recurso creado."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DepartmentCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/departamentos/{id}": {
+      "patch": {
+        "tags": [
+          "Departamentos"
+        ],
+        "summary": "Modificar departamento",
+        "description": "Operación con autorización y validación de datos. Roles: administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Departamentos"
+        ],
+        "summary": "Desactivar departamento",
+        "description": "Operación con autorización y validación de datos. Roles: administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/activos": {
+      "get": {
+        "tags": [
+          "Activos"
+        ],
+        "summary": "Buscar inventario",
+        "description": "Operación con autorización y validación de datos.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Activos"
+        ],
+        "summary": "Registrar activo",
+        "description": "Operación con autorización y validación de datos. Roles: administrator.",
+        "responses": {
+          "201": {
+            "description": "Recurso creado."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/activos/{id}": {
+      "patch": {
+        "tags": [
+          "Activos"
+        ],
+        "summary": "Actualizar activo",
+        "description": "Operación con autorización y validación de datos. Roles: administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/activos/{id}/incidencias": {
+      "get": {
+        "tags": [
+          "Activos"
+        ],
+        "summary": "Consultar incidencias del activo",
+        "description": "Operación con autorización y validación de datos.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/articulos": {
+      "get": {
+        "tags": [
+          "Conocimiento"
+        ],
+        "summary": "Buscar artículos por categoría o texto",
+        "description": "Operación con autorización y validación de datos.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Conocimiento"
+        ],
+        "summary": "Crear artículo",
+        "description": "Operación con autorización y validación de datos. Roles: technician, supportManager, administrator.",
+        "responses": {
+          "201": {
+            "description": "Recurso creado."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArticleCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/articulos/{id}": {
+      "get": {
+        "tags": [
+          "Conocimiento"
+        ],
+        "summary": "Consultar artículo",
+        "description": "Operación con autorización y validación de datos.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Conocimiento"
+        ],
+        "summary": "Editar o publicar artículo",
+        "description": "Operación con autorización y validación de datos. Roles: technician, supportManager, administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/articulos/desde-incidencia/{incidentId}": {
+      "post": {
+        "tags": [
+          "Conocimiento"
+        ],
+        "summary": "Crear borrador desde una incidencia resuelta",
+        "description": "Operación con autorización y validación de datos. Roles: technician, supportManager, administrator.",
+        "responses": {
+          "201": {
+            "description": "Recurso creado."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "incidentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArticleCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/notificaciones": {
+      "get": {
+        "tags": [
+          "Notificaciones"
+        ],
+        "summary": "Consultar notificaciones propias",
+        "description": "Operación con autorización y validación de datos.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/api/notificaciones/{id}/leida": {
+      "patch": {
+        "tags": [
+          "Notificaciones"
+        ],
+        "summary": "Marcar notificación como leída",
+        "description": "Operación con autorización y validación de datos.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/estadisticas": {
+      "get": {
+        "tags": [
+          "Estadísticas"
+        ],
+        "summary": "Consultar métricas y SLA",
+        "description": "Operación con autorización y validación de datos.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/api/sla": {
+      "get": {
+        "tags": [
+          "Estadísticas"
+        ],
+        "summary": "Consultar acuerdos de nivel de servicio",
+        "description": "Operación con autorización y validación de datos.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/api/auditoria": {
+      "get": {
+        "tags": [
+          "Estadísticas"
+        ],
+        "summary": "Consultar el registro de operaciones",
+        "description": "Operación con autorización y validación de datos. Roles: administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/api/automatizaciones/ejecuciones": {
+      "get": {
+        "tags": [
+          "Automatizaciones"
+        ],
+        "summary": "Consultar ejecuciones de Make",
+        "description": "Operación con autorización y validación de datos. Roles: supportManager, administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/api/integraciones/make/resultados": {
+      "post": {
+        "tags": [
+          "Automatizaciones"
+        ],
+        "summary": "Recibir resultado de Make",
+        "description": "Requiere MAKE_ENABLED=true, MAKE_WEBHOOK_SECRET y un evento externo único.",
+        "responses": {
+          "202": {
+            "description": "Solicitud aceptada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MakeResult"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "makeSecret": []
+          }
+        ]
+      }
+    },
+    "/api/demo/restaurar": {
+      "post": {
+        "tags": [
+          "Demostración"
+        ],
+        "summary": "Restaurar datos demo",
+        "description": "Solo administrador; requiere confirmación literal y DEMO_RESET_ENABLED. Roles: administrator.",
+        "responses": {
+          "200": {
+            "description": "Operación completada."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DemoReset"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

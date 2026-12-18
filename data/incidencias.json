@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-16T00:00:00.000Z",
+  "currentTechnicianId": "TEC-001",
+  "departments": [
+    { "id": "logistica", "name": "Logística" },
+    { "id": "finanzas", "name": "Finanzas" },
+    { "id": "operaciones", "name": "Operaciones" },
+    { "id": "rrhh", "name": "RR. HH." },
+    { "id": "comercial", "name": "Comercial" }
+  ],
+  "catalogs": {
+    "channels": [
+      { "id": "email", "name": "Correo", "displayName": "Correo electrónico", "icon": "mail" },
+      { "id": "whatsapp", "name": "WhatsApp", "displayName": "WhatsApp", "icon": "whatsapp" },
+      { "id": "web", "name": "Formulario", "displayName": "Formulario web", "icon": "web" },
+      { "id": "phone", "name": "Teléfono", "displayName": "Teléfono", "icon": "phone" }
+    ],
+    "categories": [
+      { "id": "equipos", "name": "Equipos" },
+      { "id": "redes", "name": "Redes" },
+      { "id": "aplicaciones", "name": "Aplicaciones" },
+      { "id": "accesos", "name": "Accesos" }
+    ],
+    "priorities": [
+      { "id": "high", "name": "Alta", "description": "Interrumpe un servicio importante o afecta a varias personas." },
+      { "id": "medium", "name": "Media", "description": "Limita una tarea, pero hay una alternativa temporal." },
+      { "id": "low", "name": "Baja", "description": "Consulta o problema que no impide continuar." }
+    ],
+    "statuses": [
+      { "id": "new", "name": "Nueva", "shortName": "Nueva", "description": "Registrada y pendiente de iniciar atención.", "style": "new" },
+      { "id": "in-progress", "name": "En atención", "shortName": "En atención", "description": "El equipo técnico está trabajando en el caso.", "style": "progress" },
+      { "id": "waiting-user", "name": "Pendiente de usuario", "shortName": "Pend. usuario", "description": "Soporte espera información o confirmación de la persona solicitante.", "style": "waiting" },
+      { "id": "resolved", "name": "Resuelta", "shortName": "Resuelta", "description": "Se documentó una solución y falta confirmar el resultado.", "style": "resolved" },
+      { "id": "closed", "name": "Cerrada", "shortName": "Cerrada", "description": "La solución fue confirmada y el caso está finalizado.", "style": "closed" }
+    ]
+  },
+  "supportLevels": [
+    { "id": "L1", "name": "Nivel 1", "shortName": "L1", "role": "Atención inicial", "description": "Solicitudes habituales, revisión inicial y resolución de problemas conocidos." },
+    { "id": "L2", "name": "Nivel 2", "shortName": "L2", "role": "Especialista", "description": "Problemas que requieren diagnóstico especializado o configuración." },
+    { "id": "L3", "name": "Nivel 3", "shortName": "L3", "role": "Especialista avanzado", "description": "Incidencias complejas de aplicaciones, infraestructura o proveedores." }
+  ],
+  "users": [
+    { "id": "USR-001", "fullName": "Daniel Prieto", "departmentId": "logistica", "role": "Solicitante" },
+    { "id": "USR-002", "fullName": "Sara León", "departmentId": "rrhh", "role": "Solicitante" },
+    { "id": "USR-003", "fullName": "Pilar Gil", "departmentId": "finanzas", "role": "Solicitante" },
+    { "id": "USR-004", "fullName": "Mateo Ruiz", "departmentId": "comercial", "role": "Solicitante" },
+    { "id": "USR-005", "fullName": "Elena Vidal", "departmentId": "finanzas", "role": "Solicitante" }
+  ],
+  "technicians": [
+    { "id": "TEC-001", "fullName": "Florencio González", "team": "Coordinación", "supportLevelId": "L2", "specialties": ["Coordinación", "Sistemas"] },
+    { "id": "TEC-002", "fullName": "Marta Ríos", "team": "Redes y equipos", "supportLevelId": "L1", "specialties": ["Redes", "Equipos"] },
+    { "id": "TEC-003", "fullName": "Carlos Núñez", "team": "Accesos", "supportLevelId": "L2", "specialties": ["Accesos", "Permisos"] },
+    { "id": "TEC-004", "fullName": "Javier Soto", "team": "Sistemas", "supportLevelId": "L2", "specialties": ["Sistemas", "Identidad"] },
+    { "id": "TEC-005", "fullName": "Equipo de aplicaciones", "team": "Aplicaciones", "supportLevelId": "L3", "specialties": ["Aplicaciones", "CRM"] }
+  ],
+  "incidents": [
+    {
+      "id": "INC-0386",
+      "requesterId": "USR-001",
+      "createdAt": "2026-12-14T08:42:00+01:00",
+      "updatedAt": "2026-12-14T09:10:00+01:00",
+      "channelId": "whatsapp",
+      "categoryId": "redes",
+      "description": "Wi-Fi se desconecta",
+      "priorityId": "medium",
+      "supportLevelId": "L1",
+      "assignedTechnicianId": "TEC-002",
+      "statusId": "in-progress",
+      "observations": [
+        { "id": "OBS-0386-01", "createdAt": "2026-12-14T09:10:00+01:00", "authorType": "technician", "authorId": "TEC-002", "kind": "seguimiento", "text": "Comprobando señal del punto de acceso." }
+      ],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null
+    },
+    {
+      "id": "INC-0385",
+      "requesterId": "USR-002",
+      "createdAt": "2026-12-13T15:10:00+01:00",
+      "updatedAt": "2026-12-13T16:05:00+01:00",
+      "channelId": "web",
+      "categoryId": "accesos",
+      "description": "Permiso de carpeta",
+      "priorityId": "low",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": "TEC-003",
+      "statusId": "waiting-user",
+      "observations": [
+        { "id": "OBS-0385-01", "createdAt": "2026-12-13T16:05:00+01:00", "authorType": "technician", "authorId": "TEC-003", "kind": "solicitud-informacion", "text": "Se pidió confirmar acceso desde otra sesión." }
+      ],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null
+    },
+    {
+      "id": "INC-0384",
+      "requesterId": "USR-003",
+      "createdAt": "2026-12-13T12:42:00+01:00",
+      "updatedAt": "2026-12-13T12:42:00+01:00",
+      "channelId": "phone",
+      "categoryId": "equipos",
+      "description": "Portátil no inicia",
+      "priorityId": "high",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": null,
+      "statusId": "new",
+      "observations": [
+        { "id": "OBS-0384-01", "createdAt": "2026-12-13T12:42:00+01:00", "authorType": "user", "authorId": "USR-003", "kind": "registro", "text": "Solicitud recibida por teléfono; pendiente de asignación." }
+      ],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null
+    },
+    {
+      "id": "INC-0383",
+      "requesterId": "USR-004",
+      "createdAt": "2026-12-13T11:20:00+01:00",
+      "updatedAt": "2026-12-13T13:15:00+01:00",
+      "channelId": "email",
+      "categoryId": "aplicaciones",
+      "description": "Error al guardar en CRM",
+      "priorityId": "high",
+      "supportLevelId": "L3",
+      "assignedTechnicianId": "TEC-005",
+      "statusId": "in-progress",
+      "observations": [
+        { "id": "OBS-0383-01", "createdAt": "2026-12-13T13:15:00+01:00", "authorType": "technician", "authorId": "TEC-005", "kind": "escalamiento", "text": "Escalada a Nivel 3; varios usuarios están afectados." }
+      ],
+      "resolution": null,
+      "userConfirmation": null,
+      "closedAt": null
+    },
+    {
+      "id": "INC-0382",
+      "requesterId": "USR-005",
+      "createdAt": "2026-12-12T09:14:00+01:00",
+      "updatedAt": "2026-12-12T11:36:00+01:00",
+      "channelId": "email",
+      "categoryId": "aplicaciones",
+      "description": "Acceso a sistema de nómina",
+      "priorityId": "high",
+      "supportLevelId": "L2",
+      "assignedTechnicianId": "TEC-004",
+      "statusId": "closed",
+      "observations": [
+        { "id": "OBS-0382-01", "createdAt": "2026-12-12T09:52:00+01:00", "authorType": "technician", "authorId": "TEC-004", "kind": "diagnostico", "text": "Se revisaron permisos del grupo de Finanzas." },
+        { "id": "OBS-0382-02", "createdAt": "2026-12-12T11:22:00+01:00", "authorType": "technician", "authorId": "TEC-004", "kind": "solucion", "text": "Acceso actualizado y validado en nómina." },
+        { "id": "OBS-0382-03", "createdAt": "2026-12-12T11:36:00+01:00", "authorType": "technician", "authorId": "TEC-004", "kind": "cierre", "text": "Cierre confirmado por Javier Soto." }
+      ],
+      "resolution": {
+        "text": "Permisos actualizados; la usuaria validó el inicio de sesión desde su equipo.",
+        "recordedAt": "2026-12-12T11:22:00+01:00",
+        "recordedById": "TEC-004"
+      },
+      "userConfirmation": {
+        "confirmed": true,
+        "text": "Ya puedo acceder, gracias.",
+        "confirmedAt": "2026-12-12T11:32:00+01:00",
+        "confirmedById": "USR-005"
+      },
+      "closedAt": "2026-12-12T11:36:00+01:00"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+IF DB_ID(N'ConexHelp') IS NULL
+BEGIN
+  CREATE DATABASE ConexHelp;
+END;
+GO

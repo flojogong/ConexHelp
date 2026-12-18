@@ -1,0 +1,23 @@
+{
+  "name": "conexhelpmvp",
+  "version": "1.0.0",
+  "description": "Gestión de soporte TIC con Express, API REST y SQL Server opcional",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "demo:datos": "node backend/scripts/generate-demo-data.js",
+    "demo:sql": "node backend/scripts/generate-sql-seed.js",
+    "api:docs": "node backend/scripts/generate-openapi.js"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "mssql": "^12.8.6",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
