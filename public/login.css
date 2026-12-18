@@ -1,0 +1,23 @@
+.login-page { min-height:100vh; display:grid; place-items:center; padding:24px; background:radial-gradient(circle at 85% 10%,#e9edff 0,transparent 30%),#f5f6fa; }
+.login-card { width:min(100%,520px); padding:36px; border:1px solid #e4e8f0; border-radius:20px; background:#fff; box-shadow:0 20px 60px rgba(23,38,76,.1); }
+.login-brand { margin:0 0 34px; }
+.login-brand .brand__symbol { background:#17264c; }
+.login-brand .brand__wordmark strong { color:#17264c; }
+.login-brand .brand__wordmark span { color:#4f6ef7; }
+.login-card h1 { margin:0 0 8px; color:#17264c; font:800 clamp(25px,5vw,32px)/1.22 "Poppins","Nunito",sans-serif; letter-spacing:-.04em; }
+.login-intro { margin:0 0 25px; color:#667085; font-size:15px; line-height:1.55; }
+.login-form { display:grid; gap:9px; }
+.login-form label { margin-top:7px; color:#34405b; font-size:13px; font-weight:700; }
+.login-form input { width:100%; min-height:46px; padding:10px 12px; border:1px solid #dfe4ed; border-radius:9px; background:#fbfcfe; color:#17264c; font-size:15px; }
+.login-form input:focus { border-color:#4f6ef7; outline:3px solid rgba(79,110,247,.16); }
+.login-form .button { margin-top:12px; min-height:46px; }
+.login-error { margin:2px 0 0; color:#a83232; font-size:13px; }
+.demo-access { margin-top:27px; padding-top:21px; border-top:1px solid #edf0f5; }
+.demo-access h2 { margin:0 0 5px; color:#17264c; font:700 16px "Poppins","Nunito",sans-serif; }
+.demo-access p { margin:0 0 13px; color:#667085; font-size:12px; }
+.demo-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+.demo-buttons button { display:grid; min-height:67px; align-content:center; gap:3px; padding:9px 11px; border:1px solid #dbe2fa; border-radius:10px; background:#f7f8ff; color:#354eae; text-align:left; font:700 12px "Nunito","Segoe UI",sans-serif; cursor:pointer; }
+.demo-buttons button:hover { border-color:#4f6ef7; background:#eef1ff; }
+.demo-buttons button small { color:#667085; font-size:11px; font-weight:500; line-height:1.35; }
+.login-footnote { margin:20px 0 0; color:#8d96a8; font-size:11px; line-height:1.5; }
+@media(max-width:520px){.login-page{padding:14px}.login-card{padding:23px;border-radius:15px}.demo-buttons{grid-template-columns:1fr}}

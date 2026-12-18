@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Símbolo CONEX HELP</title>
+  <path d="M26.5 10.5h-8a9.5 9.5 0 1 0 0 19h8" fill="none" stroke="#2e6c93" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="28" cy="10.5" r="3" fill="#62a2bd"/>
+  <circle cx="28" cy="29.5" r="3" fill="#62a2bd"/>
+</svg>

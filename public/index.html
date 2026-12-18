@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f9">
+  <meta name="description" content="Prototipo visual de CONEX HELP para registrar y gestionar incidencias de soporte TIC.">
+  <title>CONEX HELP | Panel de soporte</title>
+  <link rel="icon" href="assets/icons/conex-help-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="CONEX HELP, inicio">
+        <span class="brand__symbol" aria-hidden="true">
+          <img src="assets/icons/conex-help-mark.svg" alt="">
+        </span>
+        <span class="brand__wordmark"><strong>CONEX</strong><span>HELP</span></span>
+      </a>
+
+      <div class="sidebar__label">Espacio de trabajo</div>
+      <nav class="sidebar__nav">
+        <a class="nav-link nav-link--active" href="#inicio" data-view="dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+          <span>Panel de soporte</span>
+        </a>
+        <a class="nav-link" href="#incidencias" data-view="tickets">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 10h6M9 14h6M9 18h3"/></svg>
+          <span>Incidencias</span><span class="nav-count" id="nav-ticket-count">0</span>
+        </a>
+        <a class="nav-link" href="#incidencias" data-view="waiting">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+          <span>Pendientes de usuario</span>
+        </a>
+        <a class="nav-link" href="#informes" data-view="reports">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 16v-4m4 4V8m4 8v-6"/></svg>
+          <span>Informes</span>
+        </a>
+        <a class="nav-link" href="#equipo-niveles" data-view="team">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8m1 2.2a5 5 0 0 1 3.5 4.8"/></svg>
+          <span>Equipo y niveles</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__label sidebar__label--channels">Registro manual</div>
+      <div class="channel-list" aria-label="Canales de entrada registrados manualmente">
+        <span class="channel-pill channel-pill--mail"><i></i>Correo</span>
+        <span class="channel-pill channel-pill--whatsapp"><i></i>WhatsApp</span>
+        <span class="channel-pill channel-pill--web"><i></i>Formulario</span>
+        <span class="channel-pill channel-pill--phone"><i></i>Teléfono</span>
+      </div>
+      <p class="sidebar__hint">Las solicitudes de todos los canales se registran en una misma cola.</p>
+
+      <div class="sidebar__bottom">
+        <button class="help-card" id="open-help-assistant" type="button" aria-haspopup="dialog" aria-controls="asistente-ayuda">
+          <span class="help-card__icon" aria-hidden="true">?</span>
+          <span><strong>¿Necesitas ayuda?</strong><small>Consulta las guías rápidas o escribe al equipo TIC.</small><b>Abrir centro de ayuda <span aria-hidden="true">→</span></b></span>
+        </button>
+        <div class="account-card" id="account-profile">
+          <span class="avatar avatar--profile" id="sidebar-avatar">FG</span>
+          <span class="account-card__text"><strong id="sidebar-name">Florencio González</strong><small id="sidebar-role">Técnico · Nivel 2</small></span>
+          <span class="account-card__more" aria-hidden="true">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="workspace" id="inicio">
+      <header class="topbar">
+        <p class="breadcrumb"><span>Soporte</span><span aria-hidden="true">/</span><strong>Panel de soporte</strong></p>
+        <div class="topbar__actions">
+          <div class="topbar__profile"><span class="avatar" id="topbar-avatar">CH</span><span><strong id="topbar-name">Usuario</strong><small id="topbar-role">CONEX HELP</small></span></div><button class="button button--secondary" id="logout-button" type="button">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">GESTIÓN DE SOPORTE · DEMOSTRACIÓN</p>
+          <h1 id="page-title">Panel de soporte</h1>
+          <p class="page-heading__subtitle">Revisa las solicitudes, asigna responsables y documenta cada solución.</p>
+        </div>
+        <button class="button button--primary" id="open-ticket-form" type="button"><span aria-hidden="true">＋</span> Nueva incidencia</button>
+      </section>
+
+      <section class="metrics" aria-label="Resumen de incidencias">
+        <article class="metric-card">
+          <span class="metric-icon metric-icon--blue" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 10h6M9 14h6"/></svg></span>
+          <div class="metric-card__body"><p>Abiertas</p><div><strong id="metric-open">0</strong><span>requieren atención</span></div></div><small class="metric-note metric-note--blue">Datos del proyecto</small>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon metric-icon--amber" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4M12 16h.01"/></svg></span>
+          <div class="metric-card__body"><p>Sin asignar</p><div><strong id="metric-unassigned">0</strong><span>sin técnico</span></div></div><small class="metric-note metric-note--amber">Pendientes de asignación</small>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon metric-icon--teal" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+          <div class="metric-card__body"><p>En atención</p><div><strong id="metric-progress">0</strong><span>con técnico asignado</span></div></div><small class="metric-note metric-note--teal">Seguimiento activo</small>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon metric-icon--amber" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span>
+          <div class="metric-card__body"><p>Pendiente usuario</p><div><strong id="metric-waiting">0</strong><span>espera información</span></div></div><small class="metric-note metric-note--amber">Revisar respuesta</small>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon metric-icon--slate" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
+          <div class="metric-card__body"><p>Cerradas</p><div><strong id="metric-closed">0</strong><span>con solución registrada</span></div></div><small class="metric-note metric-note--slate">Datos del proyecto</small>
+        </article>
+      </section>
+
+      <div class="manual-note" role="note">
+        <span class="manual-note__icon" aria-hidden="true">i</span>
+        <p><strong>MVP · registro manual.</strong> Los reportes recibidos por correo, WhatsApp, formulario o teléfono se anotan en esta misma cola. Las integraciones automáticas se incorporarán después.</p>
+      </div>
+
+      <section class="content-grid" aria-label="Cola y detalle de incidencias">
+        <section class="panel ticket-panel" id="incidencias" aria-labelledby="ticket-list-title">
+          <div class="panel-heading">
+            <div><h2 id="ticket-list-title">Cola de incidencias</h2><p>Incidencias disponibles para tu perfil</p></div>
+            <label class="panel-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.5 15.5 4.2 4.2"/></svg><input id="ticket-search" type="search" placeholder="Buscar ID, usuario o problema" aria-label="Buscar en incidencias"></label>
+          </div>
+          <div class="filter-row" aria-label="Filtros visuales de incidencias">
+            <button class="filter-chip filter-chip--active" type="button" data-quick-filter="all" aria-pressed="true">Todas</button>
+            <button class="filter-chip" type="button" data-quick-filter="unassigned" aria-pressed="false">Sin asignar</button>
+            <button class="filter-chip" type="button" data-quick-filter="waiting-user" aria-pressed="false">Pendiente usuario</button>
+            <label class="filter-select"><span class="sr-only">Filtrar por estado</span><select id="filter-status" aria-label="Filtrar por estado"><option value="all">Todos los estados</option></select></label>
+            <label class="filter-select"><span class="sr-only">Filtrar por prioridad</span><select id="filter-priority" aria-label="Filtrar por prioridad"><option value="all">Todas las prioridades</option></select></label>
+            <label class="filter-select filter-select--department"><span class="sr-only">Filtrar por departamento</span><select id="filter-department" aria-label="Filtrar por departamento"><option value="all">Todos los departamentos</option></select></label>
+            <label class="filter-select"><span class="sr-only">Filtrar por canal de entrada</span><select id="filter-channel" aria-label="Filtrar por canal de entrada"><option value="all">Todos los canales</option></select></label>
+            <button class="filter-reset" id="reset-filters" type="button">Limpiar filtros</button>
+          </div>
+          <div class="table-scroll">
+            <table class="ticket-table">
+              <caption class="sr-only">Incidencias recientes con canal, prioridad, nivel, estado, técnico y fecha de cierre</caption>
+              <thead><tr><th scope="col">ID / solicitante</th><th scope="col">Incidencia / canal</th><th scope="col">Creación</th><th scope="col">Prioridad</th><th scope="col">Nivel</th><th scope="col">Estado</th><th scope="col">Técnico</th><th scope="col">Cierre</th></tr></thead>
+              <tbody id="ticket-rows">
+  <tr id="empty-results" class="empty-results" hidden><td colspan="8">No hay incidencias que coincidan con los filtros.</td></tr>
+</tbody>
+            </table>
+          </div>
+          <div class="panel-footer"><span id="results-count" aria-live="polite">Cargando incidencias…</span><button class="filter-reset" id="refresh-tickets" type="button">Actualizar cola</button><a href="#incidencias">Ver cola completa <span aria-hidden="true">→</span></a></div>
+        </section>
+
+        <aside class="panel detail-panel" id="detalle" aria-labelledby="detail-title">
+  <div class="detail-panel__header">
+    <div><h2 id="detail-title">Detalle de incidencia</h2><span class="detail-id" id="detail-id">—</span></div>
+    <span class="status status--new" id="detail-status">Selecciona un caso</span>
+  </div>
+  <h3 class="detail-title" id="detail-issue">Selecciona una incidencia de la cola</h3>
+  <div class="detail-requester"><span class="avatar avatar--blue" id="detail-avatar">?</span><span><strong id="detail-requester">Sin solicitante</strong><small id="detail-department">—</small></span><a href="#nueva-incidencia" class="text-link">Contactar</a></div>
+  <dl class="detail-meta">
+    <div><dt>Canal de entrada</dt><dd id="detail-channel">—</dd></div>
+    <div><dt>Fecha de creación</dt><dd id="detail-created">—</dd></div>
+    <div><dt>Prioridad</dt><dd id="detail-priority">—</dd></div>
+    <div><dt>Nivel asignado</dt><dd id="detail-level">—</dd></div>
+    <div><dt>Técnico responsable</dt><dd id="detail-technician">—</dd></div>
+    <div><dt>Fecha de cierre</dt><dd id="detail-closed">—</dd></div>
+  </dl>
+  <section class="detail-actions" id="detail-actions" aria-labelledby="detail-actions-title" hidden>
+    <div class="section-heading"><h3 id="detail-actions-title">Acciones de tu perfil</h3><span id="detail-action-role"></span></div>
+    <div class="detail-actions__content" id="detail-actions-content"></div>
+    <p class="detail-actions__feedback" id="detail-action-feedback" role="status" aria-live="polite"></p>
+  </section>
+  <section class="detail-section" aria-labelledby="notes-title">
+    <div class="section-heading"><h3 id="notes-title">Observaciones de soporte</h3><span id="detail-observation-count">0 actualizaciones</span></div>
+    <ol class="timeline" id="detail-timeline"></ol>
+  </section>
+  <div class="resolution-card"><span class="resolution-card__label">Solución registrada</span><p id="detail-resolution">Aún no se ha documentado una solución.</p></div>
+  <div class="confirmation-card"><span class="confirmation-card__check" aria-hidden="true">✓</span><div><strong>Confirmación del usuario</strong><p id="detail-confirmation">Pendiente de confirmación.</p><small id="detail-confirmed-by">—</small></div></div>
+  <div class="close-summary"><span>✓</span><p id="detail-close-summary">Incidencia abierta</p></div>
+  <a class="secondary-action" href="#detalle">Ver historial completo <span aria-hidden="true">↗</span></a>
+</aside>
+      </section>
+
+      <section class="panel report-panel" id="informes" aria-labelledby="reports-title">
+        <div class="panel-heading"><div><h2 id="reports-title">Informes de incidencias</h2><p>Resumen actualizado con los registros de soporte</p></div></div>
+        <div class="report-grid">
+  <div class="report-breakdown"><h3>Incidencias por estado</h3><ul id="report-status"></ul></div>
+  <div class="report-breakdown"><h3>Incidencias por prioridad</h3><ul id="report-priority"></ul></div>
+</div>
+        <p class="report-note">Los informes se actualizan con los datos guardados en el archivo JSON.</p>
+      </section>
+
+      <section class="team-section" id="equipo-niveles" aria-labelledby="team-title">
+        <div class="section-heading"><div><h2 id="team-title">Equipo y niveles de soporte</h2><p>Responsables disponibles y carga de incidencias asignadas</p></div></div>
+        <div class="team-grid" id="team-grid"></div>
+      </section>
+
+      <dialog class="assistant-dialog" id="asistente-ayuda" aria-labelledby="assistant-title">
+        <div class="assistant-header"><span class="assistant-avatar" aria-hidden="true">CH</span><div><h2 id="assistant-title">Asistente de CONEX HELP</h2><p>Guía rápida para gestionar incidencias</p></div><button class="new-ticket__close" id="close-help-assistant" type="button" aria-label="Cerrar asistente">×</button></div>
+        <div class="assistant-content">
+          <div class="assistant-messages" id="assistant-messages" role="log" aria-live="polite" aria-relevant="additions">
+            <p class="assistant-message assistant-message--bot">¡Hola! Puedo orientarte para registrar, priorizar y dar seguimiento a una incidencia. Elige un tema o escribe tu pregunta.</p>
+          </div>
+          <div class="assistant-prompts" aria-label="Preguntas frecuentes">
+            <button type="button" data-help-question="¿Cómo registro una incidencia?">Registrar un caso</button>
+            <button type="button" data-help-question="¿Cómo se elige la prioridad?">Elegir prioridad</button>
+            <button type="button" data-help-question="¿Qué significan los estados?">Entender los estados</button>
+            <button type="button" data-help-question="¿Qué son los niveles de soporte?">Niveles de soporte</button>
+            <button type="button" data-help-question="¿Cuál es el flujo de atención de principio a fin?">Ver flujo de atención</button>
+          </div>
+          <form class="assistant-form" id="assistant-form">
+            <label class="sr-only" for="assistant-question">Escribe tu pregunta</label>
+            <input id="assistant-question" name="pregunta" type="text" placeholder="Escribe tu pregunta…" autocomplete="off" required>
+            <button class="button button--primary" type="submit">Enviar</button>
+          </form>
+          <p class="assistant-note">Asistente de demostración: responde con una guía local y no envía datos a un servicio externo.</p>
+        </div>
+      </dialog>
+
+      <dialog class="new-ticket" id="nueva-incidencia" aria-labelledby="new-ticket-title">
+        <div class="new-ticket__heading"><span><strong id="new-ticket-title">Registrar una incidencia</strong><small>Datos guardados en el archivo JSON local</small></span><button class="new-ticket__close" id="close-ticket-form" type="button" aria-label="Cerrar formulario">×</button></div>
+        <form class="ticket-form" id="ticket-form">
+          <div class="form-field"><label for="requester-name">Usuario solicitante</label><select id="requester-name" name="solicitanteId" required><option value="">Selecciona un empleado</option></select></div>
+          <div class="form-field"><label for="department">Departamento</label><select id="department" name="departamento" required><option value="">Selecciona un departamento</option></select></div>
+          <div class="form-field"><label for="channel">Canal de entrada</label><select id="channel" name="canal" required><option value="">Selecciona el canal</option></select></div>
+          <div class="form-field"><label for="category">Categoría</label><select id="category" name="categoria" required><option value="">Selecciona una categoría</option></select></div>
+          <div class="form-field"><label for="priority">Prioridad inicial</label><select id="priority" name="prioridad" required><option value="">Selecciona prioridad</option></select></div>
+          <div class="form-field"><label for="level">Nivel de soporte</label><select id="level" name="nivel" required><option value="">Selecciona nivel</option></select></div>
+          <div class="form-field form-field--wide"><label for="problem">Descripción del problema</label><textarea id="problem" name="descripcion" rows="3" placeholder="Describe qué ocurre, desde cuándo y a quién afecta." required></textarea></div>
+          <div class="form-field"><label for="assigned">Técnico responsable</label><select id="assigned" name="tecnico"><option value="">Por asignar</option></select></div>
+          <div class="form-actions"><p>El registro queda disponible en el entorno de demostración. En modo SQL Server se guarda en la base de datos configurada.</p><button class="button button--primary" type="submit">Enviar demostración</button></div>
+        </form>
+      </dialog>
+
+      <footer class="footer" id="ayuda">
+        <a class="brand brand--footer" href="#inicio" aria-label="CONEX HELP, volver al inicio"><span class="brand__symbol" aria-hidden="true"><img src="assets/icons/conex-help-mark.svg" alt=""></span><span class="brand__wordmark"><strong>CONEX</strong><span>HELP</span></span></a>
+        <p>Soporte TIC claro y cercano.</p>
+        <div class="footer__links"><a href="#incidencias">Incidencias</a><a href="#nueva-incidencia">Registrar un reporte</a><a href="#asistente-ayuda" data-open-help>Centro de ayuda</a></div>
+        <small>© 2026 CONEX HELP · Entorno demostrativo de soporte TIC</small>
+      </footer>
+    </main>
+  </div>
+  <script src="script.js" defer></script>
+</body>
+</html>
+
+
+
+
+
